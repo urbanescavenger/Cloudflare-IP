@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T22:49:29+00:00",
+  "updated": "2026-11-28T23:49:35+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -89,7 +89,7 @@
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 1,
+      "added": 5,
       "cloudflare_count": 15
     },
     {
@@ -100,14 +100,14 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 12613,
-  "cloudflare_total": 381,
+  "total": 12617,
+  "cloudflare_total": 385,
   "by_port": {
-    "443": 381
+    "443": 385
   },
   "by_region": {
     "US": 275,
-    "XX": 75,
+    "XX": 79,
     "SG": 20,
     "CF": 10,
     "JP": 1
