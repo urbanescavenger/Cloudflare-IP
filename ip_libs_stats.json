@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:39:48+00:00",
+  "updated": "2026-11-29T18:39:54+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -67,8 +67,8 @@
     {
       "name": "svip-s (陕西移动)",
       "url": "https://ips.gaoji.uk/best_ips.txt",
-      "count": 31,
-      "added": 2,
+      "count": 42,
+      "added": 0,
       "cloudflare_count": 0
     },
     {
@@ -96,18 +96,18 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 15,
+      "added": 14,
       "cloudflare_count": 20
     }
   ],
-  "total": 12552,
-  "cloudflare_total": 391,
+  "total": 12549,
+  "cloudflare_total": 390,
   "by_port": {
-    "443": 391
+    "443": 390
   },
   "by_region": {
     "US": 272,
-    "XX": 83,
+    "XX": 82,
     "SG": 28,
     "CF": 8
   }
