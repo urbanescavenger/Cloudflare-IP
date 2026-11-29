@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T21:40:15+00:00",
+  "updated": "2026-11-29T22:40:21+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -39,9 +39,9 @@
     {
       "name": "DustinWin bestcf",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/bestcf-ip.txt",
-      "count": 8,
-      "added": 8,
-      "cloudflare_count": 8
+      "count": 10,
+      "added": 10,
+      "cloudflare_count": 10
     },
     {
       "name": "DustinWin 移动",
@@ -61,7 +61,7 @@
       "name": "DustinWin 电信",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/ctcc-ip.txt",
       "count": 21,
-      "added": 19,
+      "added": 18,
       "cloudflare_count": 19
     },
     {
@@ -89,26 +89,26 @@
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 5,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 14,
+      "added": 10,
       "cloudflare_count": 20
     }
   ],
-  "total": 12549,
-  "cloudflare_total": 390,
+  "total": 12541,
+  "cloudflare_total": 382,
   "by_port": {
-    "443": 390
+    "443": 382
   },
   "by_region": {
     "US": 272,
-    "XX": 82,
+    "XX": 72,
     "SG": 28,
-    "CF": 8
+    "CF": 10
   }
 }
