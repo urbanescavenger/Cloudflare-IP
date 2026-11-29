@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-29T05:26:21+00:00",
+  "updated": "2026-11-29T08:36:10+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
       "url": "https://zip.cm.edu.kg/all.txt",
-      "count": 11629,
-      "added": 11629,
+      "count": 11556,
+      "added": 11556,
       "cloudflare_count": 0
     },
     {
@@ -26,7 +26,7 @@
       "name": "HandsomeMJZ (mirror)",
       "url": "https://cf.junzhen.qzz.io/full_ips.txt",
       "count": 554,
-      "added": 239,
+      "added": 238,
       "cloudflare_count": 0
     },
     {
@@ -68,7 +68,7 @@
       "name": "svip-s (陕西移动)",
       "url": "https://ips.gaoji.uk/best_ips.txt",
       "count": 31,
-      "added": 0,
+      "added": 2,
       "cloudflare_count": 0
     },
     {
@@ -96,18 +96,18 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 14,
+      "added": 7,
       "cloudflare_count": 20
     }
   ],
-  "total": 12631,
-  "cloudflare_total": 399,
+  "total": 12552,
+  "cloudflare_total": 392,
   "by_port": {
-    "443": 399
+    "443": 392
   },
   "by_region": {
     "US": 286,
-    "XX": 82,
+    "XX": 75,
     "SG": 20,
     "CF": 10,
     "JP": 1
