@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T04:26:15+00:00",
+  "updated": "2026-11-29T05:26:21+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -32,9 +32,9 @@
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 97,
-      "added": 97,
-      "cloudflare_count": 96
+      "count": 108,
+      "added": 108,
+      "cloudflare_count": 107
     },
     {
       "name": "DustinWin bestcf",
@@ -96,18 +96,18 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 6,
+      "added": 14,
       "cloudflare_count": 20
     }
   ],
-  "total": 12612,
-  "cloudflare_total": 380,
+  "total": 12631,
+  "cloudflare_total": 399,
   "by_port": {
-    "443": 380
+    "443": 399
   },
   "by_region": {
-    "US": 275,
-    "XX": 74,
+    "US": 286,
+    "XX": 82,
     "SG": 20,
     "CF": 10,
     "JP": 1
