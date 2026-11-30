@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-30T04:57:39+00:00",
+  "updated": "2026-11-30T07:54:00+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
       "url": "https://zip.cm.edu.kg/all.txt",
-      "count": 11556,
-      "added": 11556,
+      "count": 11475,
+      "added": 11475,
       "cloudflare_count": 0
     },
     {
@@ -26,15 +26,15 @@
       "name": "HandsomeMJZ (mirror)",
       "url": "https://cf.junzhen.qzz.io/full_ips.txt",
       "count": 554,
-      "added": 238,
+      "added": 240,
       "cloudflare_count": 0
     },
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 102,
-      "added": 102,
-      "cloudflare_count": 101
+      "count": 106,
+      "added": 106,
+      "cloudflare_count": 105
     },
     {
       "name": "DustinWin bestcf",
@@ -68,7 +68,7 @@
       "name": "svip-s (陕西移动)",
       "url": "https://ips.gaoji.uk/best_ips.txt",
       "count": 42,
-      "added": 0,
+      "added": 2,
       "cloudflare_count": 0
     },
     {
@@ -96,18 +96,18 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 9,
+      "added": 10,
       "cloudflare_count": 20
     }
   ],
-  "total": 12545,
-  "cloudflare_total": 387,
+  "total": 12473,
+  "cloudflare_total": 392,
   "by_port": {
-    "443": 387
+    "443": 392
   },
   "by_region": {
-    "US": 272,
-    "XX": 76,
+    "US": 276,
+    "XX": 77,
     "SG": 27,
     "CF": 10,
     "DE": 2
