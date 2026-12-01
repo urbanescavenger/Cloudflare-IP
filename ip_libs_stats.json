@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T02:12:45+00:00",
+  "updated": "2026-12-01T10:39:47+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -13,7 +13,7 @@
       "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top200.txt",
       "count": 200,
       "added": 200,
-      "cloudflare_count": 199
+      "cloudflare_count": 200
     },
     {
       "name": "HandsomeMJZ full",
@@ -47,7 +47,7 @@
       "name": "DustinWin 移动",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/cmcc-ip.txt",
       "count": 23,
-      "added": 23,
+      "added": 22,
       "cloudflare_count": 23
     },
     {
@@ -96,22 +96,22 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 13,
+      "added": 9,
       "cloudflare_count": 20
     }
   ],
-  "total": 12473,
-  "cloudflare_total": 391,
+  "total": 12468,
+  "cloudflare_total": 387,
   "by_port": {
-    "443": 391
+    "443": 387
   },
   "by_region": {
-    "US": 188,
-    "XX": 82,
-    "DE": 51,
-    "NL": 42,
-    "SG": 21,
+    "US": 147,
+    "XX": 77,
+    "DE": 70,
+    "NL": 62,
+    "SG": 24,
     "CF": 6,
-    "GB": 1
+    "JP": 1
   }
 }
