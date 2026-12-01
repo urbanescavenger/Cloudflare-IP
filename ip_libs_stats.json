@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T12:40:00+00:00",
+  "updated": "2026-12-01T13:40:07+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -32,9 +32,9 @@
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 105,
-      "added": 105,
-      "cloudflare_count": 104
+      "count": 94,
+      "added": 94,
+      "cloudflare_count": 93
     },
     {
       "name": "DustinWin bestcf",
@@ -100,13 +100,13 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 12467,
-  "cloudflare_total": 386,
+  "total": 12456,
+  "cloudflare_total": 375,
   "by_port": {
-    "443": 386
+    "443": 375
   },
   "by_region": {
-    "US": 147,
+    "US": 136,
     "XX": 76,
     "DE": 70,
     "NL": 62,
