@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T08:45:29+00:00",
+  "updated": "2026-12-02T09:45:36+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -96,19 +96,19 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 14,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 12364,
-  "cloudflare_total": 381,
+  "total": 12361,
+  "cloudflare_total": 378,
   "by_port": {
-    "443": 381
+    "443": 378
   },
   "by_region": {
     "US": 118,
-    "XX": 82,
     "DE": 80,
+    "XX": 79,
     "NL": 76,
     "SG": 19,
     "CF": 6
