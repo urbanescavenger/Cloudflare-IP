@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T12:17:05+00:00",
+  "updated": "2026-12-03T13:17:12+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -13,7 +13,7 @@
       "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top200.txt",
       "count": 200,
       "added": 200,
-      "cloudflare_count": 200
+      "cloudflare_count": 199
     },
     {
       "name": "HandsomeMJZ full",
@@ -96,21 +96,21 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 13,
+      "added": 12,
       "cloudflare_count": 20
     }
   ],
-  "total": 12254,
-  "cloudflare_total": 382,
+  "total": 12253,
+  "cloudflare_total": 380,
   "by_port": {
-    "443": 382
+    "443": 380
   },
   "by_region": {
-    "US": 120,
-    "XX": 81,
-    "DE": 80,
-    "NL": 76,
-    "SG": 19,
-    "CF": 6
+    "US": 267,
+    "XX": 80,
+    "SG": 24,
+    "CF": 6,
+    "DE": 2,
+    "AT": 1
   }
 }
