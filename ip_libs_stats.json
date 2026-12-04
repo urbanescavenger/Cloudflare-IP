@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-04T12:45:23+00:00",
+  "updated": "2026-12-04T16:51:30+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
       "url": "https://zip.cm.edu.kg/all.txt",
-      "count": 11172,
-      "added": 11172,
+      "count": 11162,
+      "added": 11162,
       "cloudflare_count": 0
     },
     {
@@ -26,7 +26,7 @@
       "name": "HandsomeMJZ (mirror)",
       "url": "https://cf.junzhen.qzz.io/full_ips.txt",
       "count": 554,
-      "added": 249,
+      "added": 248,
       "cloudflare_count": 0
     },
     {
@@ -39,9 +39,9 @@
     {
       "name": "DustinWin bestcf",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/bestcf-ip.txt",
-      "count": 6,
-      "added": 6,
-      "cloudflare_count": 6
+      "count": 7,
+      "added": 7,
+      "cloudflare_count": 7
     },
     {
       "name": "DustinWin 移动",
@@ -54,7 +54,7 @@
       "name": "DustinWin 联通",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/cucc-ip.txt",
       "count": 19,
-      "added": 14,
+      "added": 13,
       "cloudflare_count": 19
     },
     {
@@ -68,7 +68,7 @@
       "name": "svip-s (陕西移动)",
       "url": "https://ips.gaoji.uk/best_ips.txt",
       "count": 46,
-      "added": 1,
+      "added": 0,
       "cloudflare_count": 0
     },
     {
@@ -96,20 +96,20 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 13,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 12176,
-  "cloudflare_total": 387,
+  "total": 12162,
+  "cloudflare_total": 385,
   "by_port": {
-    "443": 387
+    "443": 385
   },
   "by_region": {
     "US": 265,
-    "XX": 83,
+    "XX": 80,
     "SG": 25,
-    "CF": 6,
+    "CF": 7,
     "NL": 5,
     "AT": 2,
     "JP": 1
