@@ -95,6 +95,27 @@ SOURCES = [
     # ---- 聚合 API ----
     {"name": "CleanIP", "kind": "text",
      "url": "https://cleanip.io/api/cf-best-ip?format=txt"},
+    # ---- 独立测量 / 新聚合源 ----
+    {"name": "gslege All", "kind": "text",
+     "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/All.txt"},
+    {"name": "gslege US", "kind": "text",
+     "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/US.txt"},
+    {"name": "gslege JP", "kind": "text",
+     "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/JP.txt"},
+    {"name": "gslege SG", "kind": "text",
+     "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/SG.txt"},
+    {"name": "gslege DE", "kind": "text",
+     "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/DE.txt"},
+    {"name": "gslege NL", "kind": "text",
+     "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/NL.txt"},
+    {"name": "yuanxiawan cfipv4db", "kind": "text",
+     "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt"},
+    {"name": "Senflare Pro", "kind": "text",
+     "url": "https://raw.githubusercontent.com/onlyno999/Senflare-Senflare-IP/main/IPlist-Pro.txt"},
+    {"name": "cf-pool all", "kind": "text",
+     "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt"},
+    {"name": "ym-cfip all", "kind": "text",
+     "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt"},
     # ---- JSON 接口 ----
     {"name": "HostMonit", "kind": "hostmonit",
      "url": "https://api.hostmonit.com/get_optimization_ip",
@@ -212,15 +233,20 @@ def _field(fields, index):
     return fields[index].upper() if len(fields) > index else ""
 
 
-def _parse_with_tail_region(text, pick):
-    """先用通用规则解析地址，再让 *pick* 从注释里覆盖地区。"""
+def _parse_with_tail_region(text, pick, keep_region=True):
+    """先用通用规则解析地址，再让 *pick* 从注释里覆盖地区。
+
+    ``keep_region=False`` 时以 *pick* 为准：认不出就是空，避免把老的
+    开头两位（如 gslege 的 ``CF``、ym-cfip 的 ``SW``）误当国家码。
+    """
     entries = []
     for line in text.splitlines():
         parsed = parse_line(line)
         if not parsed:
             continue
-        ip, port, region = parsed
-        entries.append((ip, port, pick(_tail_fields(line), region) or region))
+        ip, port, leading = parsed
+        found = pick(_tail_fields(line), leading)
+        entries.append((ip, port, found or (leading if keep_region else "")))
     return entries
 
 
@@ -267,6 +293,27 @@ def parse_jiechaocc(text):
     return _parse_with_tail_region(text, pick)
 
 
+def _region_token(text):
+    """First token of the annotation -> country code.
+
+    Handles ``KR1`` / ``HKG1`` / ``us 【美国】``; ``CF 优选IP`` stays unknown.
+    """
+    text = str(text or "").strip()
+    if not text:
+        return ""
+    token = re.sub(r"\d+$", "", text.split()[0]).upper()
+    if token in _COUNTRY_CODES:
+        return token
+    return _COLO_REGIONS.get(token, "")
+
+
+def parse_region_token(text):
+    """gslege / yuanxiawan / ym-cfip：地区是注释里的第一个 token。"""
+    def pick(fields, region):
+        return _region_token(fields[0] if fields else "")
+    return _parse_with_tail_region(text, pick, keep_region=False)
+
+
 def parse_hostmonit(payload):
     data = json.loads(payload)
     entries = []
@@ -299,6 +346,14 @@ SOURCE_PARSERS = {
     "NiREvil v4": parse_nirevil,
     "天诚 全量": parse_tiancheng,
     "JieChaoCC": parse_jiechaocc,
+    "gslege All": parse_region_token,
+    "gslege US": parse_region_token,
+    "gslege JP": parse_region_token,
+    "gslege SG": parse_region_token,
+    "gslege DE": parse_region_token,
+    "gslege NL": parse_region_token,
+    "yuanxiawan cfipv4db": parse_region_token,
+    "ym-cfip all": parse_region_token,
 }
 
 _SSL_CONTEXT = None
