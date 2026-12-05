@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-05T05:57:45+00:00",
+  "updated": "2026-12-05T06:38:17+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
       "url": "https://zip.cm.edu.kg/all.txt",
-      "count": 11162,
-      "added": 11162,
+      "count": 11100,
+      "added": 11100,
       "cloudflare_count": 0
     },
     {
@@ -19,14 +19,14 @@
       "name": "HandsomeMJZ full",
       "url": "https://raw.githubusercontent.com/HandsomeMJZ/cfip/main/full_ips.txt",
       "count": 511,
-      "added": 364,
+      "added": 365,
       "cloudflare_count": 0
     },
     {
       "name": "HandsomeMJZ (mirror)",
       "url": "https://cf.junzhen.qzz.io/full_ips.txt",
       "count": 554,
-      "added": 248,
+      "added": 246,
       "cloudflare_count": 0
     },
     {
@@ -89,7 +89,7 @@
       "name": "WeTest v4",
       "url": "https://bestcf.pages.dev/wetest/ipv4.txt",
       "count": 17,
-      "added": 13,
+      "added": 17,
       "cloudflare_count": 17
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 30
+      "cloudflare_count": 32
     },
     {
       "name": "IRCF v4",
@@ -159,7 +159,7 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 179,
-      "added": 85,
+      "added": 88,
       "cloudflare_count": 145
     },
     {
@@ -177,30 +177,40 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 12469,
-  "cloudflare_total": 596,
+  "total": 12413,
+  "cloudflare_total": 602,
   "asn": {
-    "table": 1695,
-    "queries": 8,
-    "learned": 8,
-    "filled": 275,
+    "table": 1702,
+    "queries": 7,
+    "learned": 7,
+    "filled": 277,
     "unknown": 0
   },
   "by_port": {
-    "443": 592,
+    "443": 598,
     "2053": 2,
     "8443": 1,
     "2096": 1
   },
   "by_region": {
-    "US": 486,
-    "SG": 79,
+    "US": 495,
+    "SG": 78,
     "CF": 10,
-    "DE": 6,
     "JP": 6,
-    "HK": 5,
+    "DE": 5,
+    "HK": 4,
     "ES": 2,
     "NL": 1,
     "FR": 1
+  },
+  "prefilter": {
+    "candidates": 549,
+    "tested": 549,
+    "passed": 523,
+    "skipped": 0,
+    "pass_rate": 0.9526,
+    "workers": 12,
+    "probes": 2,
+    "elapsed": 44.0
   }
 }
