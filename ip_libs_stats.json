@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T03:47:14+00:00",
+  "updated": "2026-12-05T03:57:25+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -86,31 +86,120 @@
       "cloudflare_count": 10
     },
     {
+      "name": "WeTest v4",
+      "url": "https://bestcf.pages.dev/wetest/ipv4.txt",
+      "count": 17,
+      "added": 17,
+      "cloudflare_count": 17
+    },
+    {
+      "name": "UOUIN 三网",
+      "url": "https://bestcf.pages.dev/uouin/all.txt",
+      "count": 42,
+      "added": 40,
+      "cloudflare_count": 41
+    },
+    {
+      "name": "CFYes v4",
+      "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
+      "count": 17,
+      "added": 5,
+      "cloudflare_count": 17
+    },
+    {
+      "name": "vvHan v4",
+      "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
+      "count": 32,
+      "added": 30,
+      "cloudflare_count": 32
+    },
+    {
+      "name": "IRCF v4",
+      "url": "https://bestcf.pages.dev/ircf/ipv4.txt",
+      "count": 15,
+      "added": 10,
+      "cloudflare_count": 15
+    },
+    {
+      "name": "NiREvil v4",
+      "url": "https://bestcf.pages.dev/nirevil/ipv4.txt",
+      "count": 37,
+      "added": 35,
+      "cloudflare_count": 36
+    },
+    {
+      "name": "天诚 全量",
+      "url": "https://bestcf.pages.dev/tiancheng/all.txt",
+      "count": 72,
+      "added": 65,
+      "cloudflare_count": 15
+    },
+    {
+      "name": "Mia v4",
+      "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
+      "count": 23,
+      "added": 21,
+      "cloudflare_count": 0
+    },
+    {
+      "name": "ZhiXuan v4",
+      "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
+      "count": 2,
+      "added": 2,
+      "cloudflare_count": 2
+    },
+    {
+      "name": "JieChaoCC",
+      "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
+      "count": 5,
+      "added": 5,
+      "cloudflare_count": 5
+    },
+    {
+      "name": "CleanIP",
+      "url": "https://cleanip.io/api/cf-best-ip?format=txt",
+      "count": 183,
+      "added": 89,
+      "cloudflare_count": 148
+    },
+    {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 5,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 11,
+      "added": 10,
       "cloudflare_count": 20
     }
   ],
-  "total": 12162,
-  "cloudflare_total": 385,
+  "total": 12475,
+  "cloudflare_total": 601,
+  "asn": {
+    "table": 1682,
+    "queries": 43,
+    "learned": 42,
+    "filled": 277,
+    "unknown": 0
+  },
   "by_port": {
-    "443": 385
+    "443": 597,
+    "2053": 2,
+    "8443": 1,
+    "2096": 1
   },
   "by_region": {
-    "US": 268,
-    "XX": 78,
-    "SG": 25,
+    "US": 486,
+    "SG": 91,
     "CF": 10,
+    "HK": 5,
+    "DE": 4,
     "ES": 2,
+    "JP": 1,
     "NL": 1,
     "FR": 1
   }
