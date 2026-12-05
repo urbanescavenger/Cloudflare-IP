@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T14:58:47+00:00",
+  "updated": "2026-12-05T16:00:20+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -103,7 +103,7 @@
       "name": "CFYes v4",
       "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
       "count": 17,
-      "added": 3,
+      "added": 5,
       "cloudflare_count": 17
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 31
+      "cloudflare_count": 32
     },
     {
       "name": "IRCF v4",
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 16,
-      "added": 14,
+      "count": 18,
+      "added": 16,
       "cloudflare_count": 0
     },
     {
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 174,
-      "added": 46,
-      "cloudflare_count": 147
+      "count": 177,
+      "added": 49,
+      "cloudflare_count": 148
     },
     {
       "name": "gslege All",
@@ -229,7 +229,7 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1388,
-      "added": 702,
+      "added": 704,
       "cloudflare_count": 448
     },
     {
@@ -243,21 +243,21 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 9,
+      "added": 10,
       "cloudflare_count": 20
     }
   ],
-  "total": 13420,
-  "cloudflare_total": 1201,
+  "total": 13430,
+  "cloudflare_total": 1207,
   "asn": {
-    "table": 1809,
-    "queries": 10,
-    "learned": 2,
-    "filled": 619,
-    "unknown": 8
+    "table": 1820,
+    "queries": 11,
+    "learned": 11,
+    "filled": 634,
+    "unknown": 0
   },
   "by_port": {
-    "443": 1144,
+    "443": 1150,
     "80": 52,
     "8443": 2,
     "2083": 1,
@@ -265,25 +265,24 @@
     "2053": 1
   },
   "by_region": {
-    "US": 941,
-    "SG": 164,
+    "US": 954,
+    "SG": 158,
     "JP": 27,
     "DE": 21,
     "HK": 18,
     "NL": 18,
     "CF": 7,
     "GB": 3,
-    "XX": 1,
     "AT": 1
   },
   "prefilter": {
-    "candidates": 1090,
-    "tested": 1090,
-    "passed": 1009,
+    "candidates": 1096,
+    "tested": 1096,
+    "passed": 1013,
     "skipped": 0,
-    "pass_rate": 0.9257,
+    "pass_rate": 0.9243,
     "workers": 12,
     "probes": 2,
-    "elapsed": 81.4
+    "elapsed": 79.7
   }
 }
