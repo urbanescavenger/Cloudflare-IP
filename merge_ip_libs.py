@@ -31,13 +31,18 @@ import ssl
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
 USER_AGENT = "cfip-libs/1.0 (+https://github.com/urbanescavenger/Cloudflare-IP)"
 DEFAULT_TIMEOUT = 25
 DEFAULT_RETRIES = 2
+ASN_TABLE_NAME = "asn-prefixes.tsv"
+ASN_DOH = "https://cloudflare-dns.com/dns-query"
+ASN_WORKERS = 8
 
 # 数据源：name 用于日志/统计，kind = text | hostmonit | vps789
 SOURCES = [
@@ -66,6 +71,30 @@ SOURCES = [
      "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/main/BestCF/bestcfv4.txt"},
     {"name": "ipdb.api bestcf", "kind": "text",
      "url": "https://ipdb.api.030101.xyz/?type=bestcf"},
+    # ---- BestCF 导航站（半小时到 1 小时刷新） ----
+    {"name": "WeTest v4", "kind": "text",
+     "url": "https://bestcf.pages.dev/wetest/ipv4.txt"},
+    {"name": "UOUIN 三网", "kind": "text",
+     "url": "https://bestcf.pages.dev/uouin/all.txt"},
+    {"name": "CFYes v4", "kind": "text",
+     "url": "https://bestcf.pages.dev/cfyes/ipv4.txt"},
+    {"name": "vvHan v4", "kind": "text",
+     "url": "https://bestcf.pages.dev/vvhan/ipv4.txt"},
+    {"name": "IRCF v4", "kind": "text",
+     "url": "https://bestcf.pages.dev/ircf/ipv4.txt"},
+    {"name": "NiREvil v4", "kind": "text",
+     "url": "https://bestcf.pages.dev/nirevil/ipv4.txt"},
+    {"name": "天诚 全量", "kind": "text",
+     "url": "https://bestcf.pages.dev/tiancheng/all.txt"},
+    {"name": "Mia v4", "kind": "text",
+     "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt"},
+    {"name": "ZhiXuan v4", "kind": "text",
+     "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt"},
+    {"name": "JieChaoCC", "kind": "text",
+     "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt"},
+    # ---- 聚合 API ----
+    {"name": "CleanIP", "kind": "text",
+     "url": "https://cleanip.io/api/cf-best-ip?format=txt"},
     # ---- JSON 接口 ----
     {"name": "HostMonit", "kind": "hostmonit",
      "url": "https://api.hostmonit.com/get_optimization_ip",
@@ -78,6 +107,42 @@ CF_RANGES_URL = "https://www.cloudflare.com/ips-v4"
 
 _V4 = re.compile(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$")
 _REGION = re.compile(r"^([A-Za-z]{2})(?![A-Za-z])")
+# 新源把地区写在注释中间，格式各不相同，按源单独解析（见 SOURCE_PARSERS）。
+# 下面两张表只给各源的解析函数做 colo/中文地区到国家码的换算。
+_COUNTRY_CODES = frozenset({
+    "AE", "AT", "AU", "BE", "BR", "CA", "CH", "CL", "CN", "CZ", "DE", "DK",
+    "ES", "FI", "FR", "GB", "GR", "HK", "HU", "ID", "IE", "IL", "IN", "IT",
+    "JP", "KR", "KZ", "MY", "NL", "NO", "NZ", "PH", "PL", "PT", "RO", "RU",
+    "SA", "SE", "SG", "TH", "TR", "TW", "UA", "US", "VN", "ZA",
+})
+# Cloudflare colo / 机场码 -> 国家码
+_COLO_REGIONS = {
+    "HKG": "HK", "NRT": "JP", "HND": "JP", "KIX": "JP", "ITM": "JP",
+    "FUK": "JP", "CTS": "JP", "OKA": "JP", "NGO": "JP",
+    "ICN": "KR", "GMP": "KR", "SIN": "SG", "TPE": "TW", "KHH": "TW",
+    "LAX": "US", "SJC": "US", "SFO": "US", "SEA": "US", "PDX": "US",
+    "DEN": "US", "DFW": "US", "ORD": "US", "ATL": "US", "MIA": "US",
+    "EWR": "US", "JFK": "US", "IAD": "US", "BOS": "US", "MSP": "US",
+    "DTW": "US", "PHL": "US", "CLT": "US", "AUS": "US", "SAN": "US",
+    "PHX": "US", "YVR": "CA", "YYZ": "CA", "LHR": "GB", "MAN": "GB",
+    "FRA": "DE", "MUC": "DE", "BER": "DE", "DUS": "DE", "AMS": "NL",
+    "CDG": "FR", "MAD": "ES", "BCN": "ES", "MXP": "IT", "FCO": "IT",
+    "ZRH": "CH", "VIE": "AT", "ARN": "SE", "CPH": "DK", "OSL": "NO",
+    "HEL": "FI", "BKK": "TH", "KUL": "MY", "CGK": "ID", "DPS": "ID",
+    "MNL": "PH", "HAN": "VN", "SGN": "VN", "BOM": "IN", "DEL": "IN",
+    "DXB": "AE", "TLV": "IL", "SYD": "AU", "MEL": "AU", "AKL": "NZ",
+    "GRU": "BR", "EZE": "AR", "JNB": "ZA",
+}
+# 中文地区名 -> 国家码（天诚这类源会写「香港直连」）
+_CN_REGIONS = {
+    "香港": "HK", "台湾": "TW", "日本": "JP", "韩国": "KR", "新加坡": "SG",
+    "美国": "US", "加拿大": "CA", "英国": "GB", "德国": "DE", "法国": "FR",
+    "荷兰": "NL", "澳大利亚": "AU", "俄罗斯": "RU", "印度": "IN",
+    "泰国": "TH", "越南": "VN", "马来西亚": "MY", "菲律宾": "PH",
+    "印度尼西亚": "ID", "土耳其": "TR", "巴西": "BR", "南非": "ZA",
+    "阿联酋": "AE", "瑞士": "CH", "瑞典": "SE", "芬兰": "FI",
+    "波兰": "PL", "西班牙": "ES", "意大利": "IT", "新西兰": "NZ",
+}
 
 
 def _valid_ipv4(text):
@@ -89,6 +154,9 @@ def _valid_ipv4(text):
 
 def _region_code(rest):
     """把 `#` 后面的内容压成两位国家码，认不出就返回空串。
+
+    只负责「开头就是国家码」的老格式；新源各自有专门的解析函数
+    （见 ``SOURCE_PARSERS``）。
 
     `SG 🇸🇬`      -> SG
     `HK [高速 13M]` -> HK
@@ -135,6 +203,70 @@ def parse_text(text):
     return entries
 
 
+# ── 按源解析：只有这些源会在注释里带地区，各自格式不同 ──────────────
+def _tail_fields(line):
+    return [field.strip() for field in line.split("#", 1)[-1].split("|")]
+
+
+def _field(fields, index):
+    return fields[index].upper() if len(fields) > index else ""
+
+
+def _parse_with_tail_region(text, pick):
+    """先用通用规则解析地址，再让 *pick* 从注释里覆盖地区。"""
+    entries = []
+    for line in text.splitlines():
+        parsed = parse_line(line)
+        if not parsed:
+            continue
+        ip, port, region = parsed
+        entries.append((ip, port, pick(_tail_fields(line), region) or region))
+    return entries
+
+
+def parse_cleanip(text):
+    # CleanIP优选 | 电信 | HKG   /   CleanIP优选 | 全网 | US   /   ... | 45ms
+    def pick(fields, region):
+        raw = _field(fields, 2)
+        if raw in _COLO_REGIONS:
+            return _COLO_REGIONS[raw]
+        return raw if raw in _COUNTRY_CODES else ""
+    return _parse_with_tail_region(text, pick)
+
+
+def parse_wetest(text):
+    # 微测优选 | 移动 | LHR | 104.18.16.22
+    def pick(fields, region):
+        return _COLO_REGIONS.get(_field(fields, 2), "")
+    return _parse_with_tail_region(text, pick)
+
+
+def parse_nirevil(text):
+    # NiREvil优选 | CF | 162.159.195.45 | MSP | 81ms | 0mbps
+    def pick(fields, region):
+        return _COLO_REGIONS.get(_field(fields, 3), "")
+    return _parse_with_tail_region(text, pick)
+
+
+def parse_tiancheng(text):
+    # 天诚优选1 | 港岛茶记 | HK | 34.92.142.205:443
+    def pick(fields, region):
+        raw = _field(fields, 2)
+        return raw if raw in _COUNTRY_CODES else ""
+    return _parse_with_tail_region(text, pick)
+
+
+def parse_jiechaocc(text):
+    # 美国#-729
+    def pick(fields, region):
+        head = fields[0] if fields else ""
+        for name, code in _CN_REGIONS.items():
+            if head.startswith(name):
+                return code
+        return ""
+    return _parse_with_tail_region(text, pick)
+
+
 def parse_hostmonit(payload):
     data = json.loads(payload)
     entries = []
@@ -159,6 +291,15 @@ def parse_vps789(payload):
 
 
 PARSERS = {"hostmonit": parse_hostmonit, "vps789": parse_vps789}
+
+# 按源显式指定解析器；没有列出的源走通用 parse_text（只认开头的国家码）。
+SOURCE_PARSERS = {
+    "CleanIP": parse_cleanip,
+    "WeTest v4": parse_wetest,
+    "NiREvil v4": parse_nirevil,
+    "天诚 全量": parse_tiancheng,
+    "JieChaoCC": parse_jiechaocc,
+}
 
 _SSL_CONTEXT = None
 _SSL_CHECKED = False
@@ -221,6 +362,146 @@ def cloudflare_networks(timeout):
     return networks
 
 
+# ── ASN 库：CIDR <tab> ASN <tab> CC（参考 CFPick 的 asn-prefixes.tsv）──
+def _load_asn_table(path):
+    rows = []
+    try:
+        lines = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return rows
+    for line in lines:
+        text = line.strip()
+        if not text or text.startswith("#"):
+            continue
+        parts = text.split("\t")
+        if len(parts) < 3:
+            continue
+        try:
+            network = ipaddress.ip_network(parts[0].strip(), strict=False)
+        except ValueError:
+            continue
+        asn = parts[1].strip()
+        cc = parts[2].strip().upper()
+        if asn and len(cc) == 2 and cc.isalpha():
+            rows.append((network, asn, cc))
+    return rows
+
+
+def _asn_lookup(rows, ip):
+    """Return the longest-prefix match ``(network, asn, cc)`` or None."""
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return None
+    best = None
+    for network, asn, cc in rows:
+        if network.version == address.version and address in network:
+            if best is None or network.prefixlen > best[0].prefixlen:
+                best = (network, asn, cc)
+    return best
+
+
+def _cymru_lookup(ip, timeout):
+    """Resolve one IP through Team Cymru's origin TXT over DoH."""
+    rev = ".".join(reversed(ip.split(".")))
+    name = rev + ".origin.asn.cymru.com"
+    query = urllib.parse.urlencode({"name": name, "type": "TXT"})
+    request = urllib.request.Request(
+        ASN_DOH + "?" + query,
+        headers={"Accept": "application/dns-json", "User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=timeout,
+                                context=_ssl_context()) as response:
+        payload = json.loads(response.read().decode("utf-8", "replace"))
+    for answer in payload.get("Answer") or []:
+        text = str(answer.get("data") or "").strip().strip('"')
+        parts = [part.strip() for part in text.split("|")]
+        if len(parts) < 3 or not parts[0].isdigit():
+            continue
+        try:
+            network = ipaddress.ip_network(parts[1], strict=False)
+        except ValueError:
+            continue
+        cc = parts[2].upper()
+        if network.version == 4 and len(cc) == 2 and cc.isalpha():
+            return network, parts[0], cc
+    return None
+
+
+def resolve_regions(entries, table_path, timeout, workers=ASN_WORKERS):
+    """Fill missing regions from the ASN table, learning new prefixes.
+
+    ``entries`` is a list of ``[ip, port, region]``.  A source-provided
+    region wins; everything else is looked up in ``asn-prefixes.tsv`` and,
+    when absent, resolved through Team Cymru.  Lookups are batched by /24,
+    and a learned BGP prefix immediately covers the rest of its range, so
+    one query per upstream prefix is usually enough.
+    """
+    table = _load_asn_table(table_path)
+    missing = []
+    for entry in entries:
+        if entry[2]:
+            continue
+        match = _asn_lookup(table, entry[0])
+        if match and match[2]:
+            continue
+        missing.append(entry[0])
+
+    samples, seen24 = [], set()
+    for ip in missing:
+        key = ip.rsplit(".", 1)[0]
+        if key not in seen24:
+            seen24.add(key)
+            samples.append(ip)
+
+    known = set(table)
+    added = queries = 0
+    batch_size = max(workers * 4, 16)
+    for start in range(0, len(samples), batch_size):
+        # 前面的查询可能已经学到覆盖这批的 /13 之类大前缀，先剔除。
+        batch = [ip for ip in samples[start:start + batch_size]
+                 if _asn_lookup(table, ip) is None]
+        if not batch:
+            continue
+        queries += len(batch)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_cymru_lookup, ip, timeout) for ip in batch]
+            for future in as_completed(futures):
+                try:
+                    found = future.result()
+                except Exception:
+                    continue
+                if found and found not in known:
+                    known.add(found)
+                    table.append(found)
+                    added += 1
+
+    filled = unknown = 0
+    for entry in entries:
+        if entry[2]:
+            continue
+        match = _asn_lookup(table, entry[0])
+        if match and match[2]:
+            entry[2] = match[2]
+            filled += 1
+        else:
+            unknown += 1
+
+    if added:
+        _write_asn_table(table_path, table)
+    return {"table": len(table), "queries": queries,
+            "learned": added, "filled": filled, "unknown": unknown}
+
+
+def _write_asn_table(path, rows):
+    unique = {row for row in rows}
+    ordered = sorted(unique, key=lambda row: (
+        int(row[0].network_address), row[0].prefixlen, row[1], row[2]))
+    lines = ["# CIDR\tASN\tCC — Team Cymru origin 补查，随合并任务一起提交"]
+    lines.extend("%s\t%s\t%s" % (network, asn, cc)
+                 for network, asn, cc in ordered)
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def sort_key(entry):
     address, port, region = entry
     return (int(ipaddress.IPv4Address(address)), port, region)
@@ -268,7 +549,13 @@ def main():
         name, kind, url = source["name"], source["kind"], source["url"]
         try:
             payload = fetch(url, args.timeout, args.retries, source.get("body"))
-            entries = PARSERS[kind](payload) if kind in PARSERS else parse_text(payload)
+            parser = SOURCE_PARSERS.get(name)
+            if parser:
+                entries = parser(payload)
+            elif kind in PARSERS:
+                entries = PARSERS[kind](payload)
+            else:
+                entries = parse_text(payload)
         except (RuntimeError, ValueError, KeyError, TypeError) as exc:
             print("[-] %-24s 失败: %s" % (name, exc))
             stats["sources"].append({"name": name, "url": url, "count": 0,
@@ -287,6 +574,14 @@ def main():
                                  "cloudflare_count": cf_count})
 
     entries = sorted(seen, key=sort_key)
+    entries = [[entry[0], entry[1], entry[2]] for entry in entries]
+    asn_stats = resolve_regions(entries, out_dir / ASN_TABLE_NAME,
+                                args.timeout)
+    entries.sort(key=sort_key)
+    print("[ASN] 表 %d 条，查询 %d 个 /24，新增 %d 条，补地区 %d 条，仍未知 %d 条"
+          % (asn_stats["table"], asn_stats["queries"], asn_stats["learned"],
+             asn_stats["filled"], asn_stats["unknown"]))
+    stats["asn"] = asn_stats
     write_list(out_dir / "ip_libs.txt", entries)
     stats["total"] = len(entries)
 

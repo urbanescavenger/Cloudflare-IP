@@ -88,8 +88,9 @@ ip_geo_api: "http://ip-api.com/json/{ip}"   # IP归属地API模板，{ip}会被�
 - `ip_libs.txt`：全部候选，包含非 Cloudflare 的反代/中转 IP
 - `ip_libs_cf.txt`：只保留 Cloudflare 官方 IPv4 网段内的地址
 - `ip_libs_stats.json`：本次运行的来源统计（每个源抓到多少条、多少条在 CF 网段）
+- `asn-prefixes.tsv`：ASN 库（`CIDR <tab> ASN <tab> CC`）。源里带地区的（CleanIP、WeTest、NiREvil、天诚、JieChaoCC）优先用源地区，其余先查这张表定上游；表里没有的再通过 Team Cymru `origin.asn.cymru.com` 补查，学到的 BGP 前缀写回并随任务提交。
 
-数据源见 `merge_ip_libs.py` 里的 `SOURCES`：CM(zip.cm.edu.kg)、LancelotRar、HandsomeMJZ（含镜像）、joname1/BestCFip、DustinWin/BestCF（移动/联通/电信）、svip-s、IPDB、HostMonit、VPS789。
+数据源见 `merge_ip_libs.py` 里的 `SOURCES`：CM(zip.cm.edu.kg)、LancelotRar、HandsomeMJZ（含镜像）、joname1/BestCFip、DustinWin/BestCF（移动/联通/电信）、svip-s、IPDB、HostMonit、VPS789，以及 BestCF 导航站系列（WeTest、UOUIN、CFYes、vvHan、IRCF、NiREvil、天诚、Mia、ZhiXuan、JieChaoCC）和 CleanIP 聚合 API。
 
 脚本只依赖 Python 标准库，本地也能直接跑：
 
