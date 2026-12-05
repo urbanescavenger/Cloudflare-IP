@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T09:40:57+00:00",
+  "updated": "2026-12-05T10:41:53+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 32
+      "cloudflare_count": 30
     },
     {
       "name": "IRCF v4",
@@ -151,15 +151,15 @@
     {
       "name": "JieChaoCC",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
-      "count": 5,
-      "added": 5,
-      "cloudflare_count": 5
+      "count": 6,
+      "added": 6,
+      "cloudflare_count": 6
     },
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 178,
-      "added": 102,
+      "added": 65,
       "cloudflare_count": 146
     },
     {
@@ -173,45 +173,46 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 13,
+      "added": 9,
       "cloudflare_count": 20
     }
   ],
-  "total": 12427,
-  "cloudflare_total": 624,
+  "total": 12387,
+  "cloudflare_total": 581,
   "asn": {
-    "table": 1712,
-    "queries": 5,
-    "learned": 5,
-    "filled": 278,
+    "table": 1716,
+    "queries": 4,
+    "learned": 4,
+    "filled": 241,
     "unknown": 0
   },
   "by_port": {
-    "443": 620,
-    "2053": 2,
-    "8443": 1,
-    "2096": 1
+    "443": 576,
+    "8443": 2,
+    "2083": 1,
+    "2087": 1,
+    "2053": 1
   },
   "by_region": {
-    "US": 491,
-    "SG": 99,
+    "US": 464,
+    "SG": 81,
     "CF": 10,
-    "DE": 7,
+    "HK": 8,
+    "DE": 6,
     "JP": 6,
-    "HK": 5,
     "GB": 2,
     "ES": 2,
     "NL": 1,
     "FR": 1
   },
   "prefilter": {
-    "candidates": 604,
-    "tested": 604,
-    "passed": 577,
+    "candidates": 563,
+    "tested": 563,
+    "passed": 536,
     "skipped": 0,
-    "pass_rate": 0.9553,
+    "pass_rate": 0.952,
     "workers": 12,
     "probes": 2,
-    "elapsed": 48.4
+    "elapsed": 45.6
   }
 }
