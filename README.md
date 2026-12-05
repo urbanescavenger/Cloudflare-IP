@@ -97,3 +97,23 @@ ip_geo_api: "http://ip-api.com/json/{ip}"   # IP归属地API模板，{ip}会被�
 ```bash
 python merge_ip_libs.py --output-dir .
 ```
+
+## 延迟预筛（prefilter_ip_libs.py）
+
+每次合并写回前，会用一条 CDN 节点（vmess/xhttp）对 `ip_libs_cf.txt` 里的候选做**只测延迟、不下载**的预筛：
+
+- 节点链接放在仓库 Secret `RK_NODE_LINK`（`vmess://...`），不写进仓库；
+- 只筛 `:443` 条目；**非 443 端口原样保留**；
+- 把候选 IP 作为 xray 出站的 `address`，SNI/path/mode 保持节点配置，经本地 SOCKS 请求 `generate_204`；
+- 明确失败的 `:443` 条目从 `ip_libs_cf.txt` 和 `ip_libs.txt` 删除；超时/未测到的条目保留；
+- 通过率低于 10% 视为预筛自身异常（runner 网络问题），整轮不删任何条目；
+- 结果写入 `ip_libs_stats.json` 的 `prefilter` 字段。
+
+> 注意：预筛跑在 GitHub hosted runner（境外），延迟只代表 runner→Cloudflare 边缘，主要用于剔除不可用 IP，不能当作国内线路排名。
+
+本地运行示例：
+
+```bash
+./bin/xray version   # 或下载对应平台的 Xray-core
+python prefilter_ip_libs.py --output-dir . --xray ./bin/xray --workers 12 --probes 2
+```

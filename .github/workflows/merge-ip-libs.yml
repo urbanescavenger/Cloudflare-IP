@@ -6,6 +6,7 @@ name: Merge IP Libraries
 #   ip_libs_cf.txt   只保留 Cloudflare 官方 IPv4 网段
 #   ip_libs_stats.json  每次运行的来源统计
 #   asn-prefixes.tsv ASN 库（CIDR→ASN→CC）；新 IP 先查表，未命中再查 Cymru 并写回
+#   prefilter        每次合并写回前用 RK_NODE_LINK（Secret）只测 :443 延迟，失败条目删掉
 #
 # 调度：看门狗方案，不依赖自链。
 #   - schedule 每小时醒一次，拉起一个 5.5 小时的运行；
@@ -45,7 +46,18 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install Xray core (prefilter)
+        run: |
+          mkdir -p bin
+          curl -fsSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+          unzip -oq /tmp/xray.zip xray -d bin
+          chmod +x bin/xray
+          ./bin/xray version
+
       - name: Merge hourly
+        env:
+          # 预筛用的 CDN 节点链接（vmess://...）；仓库 Secret，不落盘。
+          RK_NODE_LINK: ${{ secrets.RK_NODE_LINK }}
         run: |
           set -euo pipefail
           git config user.email "tianshideyou@proton.me"
@@ -55,6 +67,14 @@ jobs:
           while [ "$(date +%s)" -lt "$deadline" ]; do
             echo "[$(date -u '+%F %T UTC')] merge start"
             python merge_ip_libs.py --output-dir .
+
+            if [ -n "${RK_NODE_LINK:-}" ]; then
+              echo "[$(date -u '+%F %T UTC')] prefilter start (:443 only; 非 443 保留)"
+              python prefilter_ip_libs.py --output-dir . --xray ./bin/xray \
+                || echo "prefilter failed, keeping merged list"
+            else
+              echo "RK_NODE_LINK not set; skip prefilter"
+            fi
 
             if [ -n "$(git status --porcelain ip_libs.txt ip_libs_cf.txt ip_libs_stats.json asn-prefixes.tsv)" ]; then
               git add ip_libs.txt ip_libs_cf.txt ip_libs_stats.json asn-prefixes.tsv
