@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T03:57:25+00:00",
+  "updated": "2026-12-05T04:57:37+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 32
+      "cloudflare_count": 30
     },
     {
       "name": "IRCF v4",
@@ -131,8 +131,8 @@
       "name": "天诚 全量",
       "url": "https://bestcf.pages.dev/tiancheng/all.txt",
       "count": 72,
-      "added": 65,
-      "cloudflare_count": 15
+      "added": 67,
+      "cloudflare_count": 16
     },
     {
       "name": "Mia v4",
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 183,
-      "added": 89,
-      "cloudflare_count": 148
+      "count": 181,
+      "added": 85,
+      "cloudflare_count": 144
     },
     {
       "name": "HostMonit",
@@ -173,16 +173,16 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 10,
+      "added": 14,
       "cloudflare_count": 20
     }
   ],
-  "total": 12475,
+  "total": 12477,
   "cloudflare_total": 601,
   "asn": {
-    "table": 1682,
-    "queries": 43,
-    "learned": 42,
+    "table": 1687,
+    "queries": 5,
+    "learned": 5,
     "filled": 277,
     "unknown": 0
   },
@@ -193,13 +193,13 @@
     "2096": 1
   },
   "by_region": {
-    "US": 486,
-    "SG": 91,
+    "US": 491,
+    "SG": 80,
     "CF": 10,
+    "JP": 6,
     "HK": 5,
-    "DE": 4,
+    "DE": 5,
     "ES": 2,
-    "JP": 1,
     "NL": 1,
     "FR": 1
   }
