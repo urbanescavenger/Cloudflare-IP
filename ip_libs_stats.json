@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T11:42:46+00:00",
+  "updated": "2026-12-05T12:55:50+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 31
+      "cloudflare_count": 32
     },
     {
       "name": "IRCF v4",
@@ -159,8 +159,78 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 178,
-      "added": 63,
-      "cloudflare_count": 144
+      "added": 51,
+      "cloudflare_count": 146
+    },
+    {
+      "name": "gslege All",
+      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/All.txt",
+      "count": 100,
+      "added": 100,
+      "cloudflare_count": 100
+    },
+    {
+      "name": "gslege US",
+      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/US.txt",
+      "count": 20,
+      "added": 20,
+      "cloudflare_count": 20
+    },
+    {
+      "name": "gslege JP",
+      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/JP.txt",
+      "count": 19,
+      "added": 19,
+      "cloudflare_count": 19
+    },
+    {
+      "name": "gslege SG",
+      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/SG.txt",
+      "count": 20,
+      "added": 20,
+      "cloudflare_count": 20
+    },
+    {
+      "name": "gslege DE",
+      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/DE.txt",
+      "count": 20,
+      "added": 20,
+      "cloudflare_count": 20
+    },
+    {
+      "name": "gslege NL",
+      "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/NL.txt",
+      "count": 18,
+      "added": 18,
+      "cloudflare_count": 18
+    },
+    {
+      "name": "yuanxiawan cfipv4db",
+      "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
+      "count": 15,
+      "added": 14,
+      "cloudflare_count": 15
+    },
+    {
+      "name": "Senflare Pro",
+      "url": "https://raw.githubusercontent.com/onlyno999/Senflare-Senflare-IP/main/IPlist-Pro.txt",
+      "count": 25,
+      "added": 25,
+      "cloudflare_count": 25
+    },
+    {
+      "name": "cf-pool all",
+      "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
+      "count": 120,
+      "added": 119,
+      "cloudflare_count": 112
+    },
+    {
+      "name": "ym-cfip all",
+      "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
+      "count": 1397,
+      "added": 712,
+      "cloudflare_count": 454
     },
     {
       "name": "HostMonit",
@@ -173,45 +243,47 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 13,
+      "added": 8,
       "cloudflare_count": 20
     }
   ],
-  "total": 12387,
-  "cloudflare_total": 574,
+  "total": 13437,
+  "cloudflare_total": 1212,
   "asn": {
-    "table": 1724,
-    "queries": 8,
-    "learned": 8,
-    "filled": 244,
+    "table": 1805,
+    "queries": 84,
+    "learned": 81,
+    "filled": 633,
     "unknown": 0
   },
   "by_port": {
-    "443": 569,
+    "443": 1155,
+    "80": 52,
     "8443": 2,
     "2083": 1,
     "2087": 1,
     "2053": 1
   },
   "by_region": {
-    "US": 463,
-    "SG": 82,
+    "US": 943,
+    "SG": 163,
+    "JP": 30,
+    "DE": 26,
+    "NL": 19,
+    "HK": 15,
     "CF": 10,
-    "HK": 9,
-    "JP": 5,
+    "GB": 3,
     "ES": 2,
-    "GB": 1,
-    "NL": 1,
     "FR": 1
   },
   "prefilter": {
-    "candidates": 554,
-    "tested": 554,
-    "passed": 525,
+    "candidates": 1100,
+    "tested": 1100,
+    "passed": 1013,
     "skipped": 0,
-    "pass_rate": 0.9477,
+    "pass_rate": 0.9209,
     "workers": 12,
     "probes": 2,
-    "elapsed": 43.8
+    "elapsed": 79.6
   }
 }
