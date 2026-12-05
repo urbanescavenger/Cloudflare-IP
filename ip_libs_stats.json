@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T04:57:37+00:00",
+  "updated": "2026-12-05T05:57:45+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -32,9 +32,9 @@
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 98,
-      "added": 98,
-      "cloudflare_count": 97
+      "count": 99,
+      "added": 99,
+      "cloudflare_count": 98
     },
     {
       "name": "DustinWin bestcf",
@@ -89,7 +89,7 @@
       "name": "WeTest v4",
       "url": "https://bestcf.pages.dev/wetest/ipv4.txt",
       "count": 17,
-      "added": 17,
+      "added": 13,
       "cloudflare_count": 17
     },
     {
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 23,
-      "added": 21,
+      "count": 21,
+      "added": 19,
       "cloudflare_count": 0
     },
     {
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 181,
+      "count": 179,
       "added": 85,
-      "cloudflare_count": 144
+      "cloudflare_count": 145
     },
     {
       "name": "HostMonit",
@@ -173,32 +173,32 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 14,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 12477,
-  "cloudflare_total": 601,
+  "total": 12469,
+  "cloudflare_total": 596,
   "asn": {
-    "table": 1687,
-    "queries": 5,
-    "learned": 5,
-    "filled": 277,
+    "table": 1695,
+    "queries": 8,
+    "learned": 8,
+    "filled": 275,
     "unknown": 0
   },
   "by_port": {
-    "443": 597,
+    "443": 592,
     "2053": 2,
     "8443": 1,
     "2096": 1
   },
   "by_region": {
-    "US": 491,
-    "SG": 80,
+    "US": 486,
+    "SG": 79,
     "CF": 10,
+    "DE": 6,
     "JP": 6,
     "HK": 5,
-    "DE": 5,
     "ES": 2,
     "NL": 1,
     "FR": 1
