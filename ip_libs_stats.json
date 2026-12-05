@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:38:17+00:00",
+  "updated": "2026-12-05T07:39:10+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -97,7 +97,7 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 41
+      "cloudflare_count": 40
     },
     {
       "name": "CFYes v4",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 32
+      "cloudflare_count": 30
     },
     {
       "name": "IRCF v4",
@@ -159,7 +159,7 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 179,
-      "added": 88,
+      "added": 85,
       "cloudflare_count": 145
     },
     {
@@ -173,44 +173,44 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 11,
+      "added": 14,
       "cloudflare_count": 20
     }
   ],
   "total": 12413,
-  "cloudflare_total": 602,
+  "cloudflare_total": 603,
   "asn": {
-    "table": 1702,
-    "queries": 7,
-    "learned": 7,
-    "filled": 277,
+    "table": 1704,
+    "queries": 2,
+    "learned": 2,
+    "filled": 276,
     "unknown": 0
   },
   "by_port": {
-    "443": 598,
+    "443": 599,
     "2053": 2,
     "8443": 1,
     "2096": 1
   },
   "by_region": {
-    "US": 495,
-    "SG": 78,
+    "US": 492,
+    "SG": 80,
     "CF": 10,
+    "DE": 6,
     "JP": 6,
-    "DE": 5,
-    "HK": 4,
+    "HK": 5,
     "ES": 2,
     "NL": 1,
     "FR": 1
   },
   "prefilter": {
-    "candidates": 549,
-    "tested": 549,
-    "passed": 523,
+    "candidates": 551,
+    "tested": 551,
+    "passed": 524,
     "skipped": 0,
-    "pass_rate": 0.9526,
+    "pass_rate": 0.951,
     "workers": 12,
     "probes": 2,
-    "elapsed": 44.0
+    "elapsed": 43.8
   }
 }
