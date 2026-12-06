@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T16:17:32+00:00",
+  "updated": "2026-12-06T17:18:56+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -13,7 +13,7 @@
       "url": "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top200.txt",
       "count": 200,
       "added": 200,
-      "cloudflare_count": 200
+      "cloudflare_count": 199
     },
     {
       "name": "HandsomeMJZ full",
@@ -32,9 +32,9 @@
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 98,
-      "added": 98,
-      "cloudflare_count": 97
+      "count": 100,
+      "added": 99,
+      "cloudflare_count": 99
     },
     {
       "name": "DustinWin bestcf",
@@ -97,7 +97,7 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 40
+      "cloudflare_count": 41
     },
     {
       "name": "CFYes v4",
@@ -110,8 +110,8 @@
       "name": "vvHan v4",
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
-      "added": 30,
-      "cloudflare_count": 31
+      "added": 29,
+      "cloudflare_count": 29
     },
     {
       "name": "IRCF v4",
@@ -158,15 +158,15 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 170,
-      "added": 118,
-      "cloudflare_count": 146
+      "count": 168,
+      "added": 77,
+      "cloudflare_count": 147
     },
     {
       "name": "gslege All",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/All.txt",
       "count": 100,
-      "added": 100,
+      "added": 99,
       "cloudflare_count": 100
     },
     {
@@ -229,7 +229,7 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1389,
-      "added": 616,
+      "added": 712,
       "cloudflare_count": 445
     },
     {
@@ -243,44 +243,44 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 12,
+      "added": 13,
       "cloudflare_count": 20
     }
   ],
-  "total": 13347,
-  "cloudflare_total": 1237,
+  "total": 13402,
+  "cloudflare_total": 1283,
   "asn": {
-    "table": 1905,
-    "queries": 5,
-    "learned": 5,
-    "filled": 673,
+    "table": 1906,
+    "queries": 1,
+    "learned": 1,
+    "filled": 666,
     "unknown": 0
   },
   "by_port": {
-    "443": 1180,
+    "443": 1226,
     "80": 53,
     "2053": 2,
     "2087": 1,
     "2096": 1
   },
   "by_region": {
-    "US": 1001,
-    "SG": 148,
-    "DE": 24,
-    "JP": 22,
-    "NL": 18,
-    "HK": 14,
+    "US": 964,
+    "SG": 151,
+    "NL": 71,
+    "DE": 45,
+    "JP": 23,
+    "HK": 19,
     "CF": 7,
     "GB": 3
   },
   "prefilter": {
-    "candidates": 1055,
-    "tested": 1055,
-    "passed": 977,
+    "candidates": 1127,
+    "tested": 1127,
+    "passed": 1033,
     "skipped": 0,
-    "pass_rate": 0.9261,
+    "pass_rate": 0.9166,
     "workers": 12,
     "probes": 2,
-    "elapsed": 73.8
+    "elapsed": 81.5
   }
 }
