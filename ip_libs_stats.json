@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T04:00:46+00:00",
+  "updated": "2026-12-06T05:01:59+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 32
+      "cloudflare_count": 31
     },
     {
       "name": "IRCF v4",
@@ -131,8 +131,8 @@
       "name": "天诚 全量",
       "url": "https://bestcf.pages.dev/tiancheng/all.txt",
       "count": 72,
-      "added": 66,
-      "cloudflare_count": 5
+      "added": 68,
+      "cloudflare_count": 8
     },
     {
       "name": "Mia v4",
@@ -159,7 +159,7 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 179,
-      "added": 50,
+      "added": 63,
       "cloudflare_count": 141
     },
     {
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 14,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
@@ -229,7 +229,7 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1453,
-      "added": 698,
+      "added": 740,
       "cloudflare_count": 439
     },
     {
@@ -243,21 +243,21 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 13,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 13427,
-  "cloudflare_total": 1218,
+  "total": 13468,
+  "cloudflare_total": 1220,
   "asn": {
-    "table": 1876,
-    "queries": 7,
-    "learned": 7,
-    "filled": 637,
+    "table": 1881,
+    "queries": 5,
+    "learned": 5,
+    "filled": 633,
     "unknown": 0
   },
   "by_port": {
-    "443": 1164,
+    "443": 1166,
     "80": 50,
     "2053": 1,
     "2096": 1,
@@ -265,24 +265,23 @@
     "2083": 1
   },
   "by_region": {
-    "US": 942,
-    "SG": 191,
-    "JP": 23,
-    "DE": 22,
+    "US": 950,
+    "SG": 178,
+    "JP": 27,
+    "DE": 23,
     "NL": 18,
-    "HK": 13,
+    "HK": 16,
     "CF": 7,
-    "GB": 1,
     "AT": 1
   },
   "prefilter": {
-    "candidates": 1105,
-    "tested": 1105,
-    "passed": 1022,
+    "candidates": 1106,
+    "tested": 1106,
+    "passed": 1025,
     "skipped": 0,
-    "pass_rate": 0.9249,
+    "pass_rate": 0.9268,
     "workers": 12,
     "probes": 2,
-    "elapsed": 62.8
+    "elapsed": 62.2
   }
 }
