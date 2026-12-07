@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T03:17:22+00:00",
+  "updated": "2026-12-07T04:18:41+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -159,8 +159,8 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 179,
-      "added": 56,
-      "cloudflare_count": 145
+      "added": 54,
+      "cloudflare_count": 143
     },
     {
       "name": "gslege All",
@@ -228,36 +228,36 @@
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1416,
-      "added": 659,
+      "count": 1417,
+      "added": 660,
       "cloudflare_count": 449
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 4,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 9,
+      "added": 6,
       "cloudflare_count": 20
     }
   ],
-  "total": 13328,
-  "cloudflare_total": 1191,
+  "total": 13320,
+  "cloudflare_total": 1182,
   "asn": {
-    "table": 1944,
-    "queries": 8,
-    "learned": 1,
-    "filled": 630,
-    "unknown": 7
+    "table": 1952,
+    "queries": 9,
+    "learned": 8,
+    "filled": 626,
+    "unknown": 1
   },
   "by_port": {
-    "443": 1130,
+    "443": 1121,
     "80": 53,
     "2053": 3,
     "8443": 2,
@@ -265,23 +265,23 @@
     "2087": 1
   },
   "by_region": {
-    "US": 909,
-    "SG": 197,
+    "US": 902,
+    "SG": 194,
+    "DE": 23,
     "JP": 23,
-    "DE": 22,
     "NL": 18,
     "HK": 11,
     "CF": 10,
     "FR": 1
   },
   "prefilter": {
-    "candidates": 1077,
-    "tested": 1077,
-    "passed": 999,
+    "candidates": 1068,
+    "tested": 1068,
+    "passed": 991,
     "skipped": 0,
-    "pass_rate": 0.9276,
+    "pass_rate": 0.9279,
     "workers": 12,
     "probes": 2,
-    "elapsed": 63.9
+    "elapsed": 61.5
   }
 }
