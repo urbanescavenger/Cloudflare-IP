@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T02:54:51+00:00",
+  "updated": "2026-12-07T03:17:22+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -110,7 +110,7 @@
       "name": "vvHan v4",
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
-      "added": 30,
+      "added": 29,
       "cloudflare_count": 30
     },
     {
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 24,
-      "added": 22,
+      "count": 21,
+      "added": 19,
       "cloudflare_count": 0
     },
     {
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 184,
-      "added": 57,
-      "cloudflare_count": 146
+      "count": 179,
+      "added": 56,
+      "cloudflare_count": 145
     },
     {
       "name": "gslege All",
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 15,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
@@ -222,21 +222,21 @@
       "name": "cf-pool all",
       "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
       "count": 120,
-      "added": 119,
-      "cloudflare_count": 117
+      "added": 118,
+      "cloudflare_count": 113
     },
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1416,
-      "added": 656,
+      "added": 659,
       "cloudflare_count": 449
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 0,
+      "added": 4,
       "cloudflare_count": 15
     },
     {
@@ -247,41 +247,41 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 13342,
-  "cloudflare_total": 1209,
+  "total": 13328,
+  "cloudflare_total": 1191,
   "asn": {
-    "table": 1943,
-    "queries": 4,
-    "learned": 4,
-    "filled": 640,
-    "unknown": 0
+    "table": 1944,
+    "queries": 8,
+    "learned": 1,
+    "filled": 630,
+    "unknown": 7
   },
   "by_port": {
-    "443": 1144,
-    "80": 57,
+    "443": 1130,
+    "80": 53,
     "2053": 3,
     "8443": 2,
     "2096": 2,
     "2087": 1
   },
   "by_region": {
-    "US": 929,
-    "SG": 190,
+    "US": 909,
+    "SG": 197,
     "JP": 23,
     "DE": 22,
     "NL": 18,
-    "HK": 16,
+    "HK": 11,
     "CF": 10,
     "FR": 1
   },
   "prefilter": {
-    "candidates": 1088,
-    "tested": 1088,
-    "passed": 1005,
+    "candidates": 1077,
+    "tested": 1077,
+    "passed": 999,
     "skipped": 0,
-    "pass_rate": 0.9237,
+    "pass_rate": 0.9276,
     "workers": 12,
     "probes": 2,
-    "elapsed": 78.6
+    "elapsed": 63.9
   }
 }
