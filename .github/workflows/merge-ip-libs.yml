@@ -1,10 +1,10 @@
 name: Merge IP Libraries
 
-# 把多个第三方 Cloudflare 优选 IP 库合并、归一化成 `IP:PORT#CC`，
+# 把多个第三方 Cloudflare 优选 IP 库合并、归一化成 `IP:PORT#CC` / `[IPv6]:PORT#CC`，
 # 让 CFPick 之类的客户端只需要指向本仓库的 raw 链接。
-#   ip_libs.txt      全部候选（IPv4 + IPv6，含非 Cloudflare 的反代/中转 IP）
+#   ip_libs.txt      全部候选（IPv4 + IPv6，含非 Cloudflare 的反代/中转 IP）；V6 行标 `#V6`
 #   ip_libs_cf.txt   只保留 Cloudflare 官方 IPv4 网段
-#   ip_libs_v6.txt   只保留 Cloudflare 官方 IPv6 网段（`[v6]:PORT#CC`）
+#   ip_libs_v6.txt   只保留 Cloudflare 官方 IPv6 网段（`[v6]:PORT#CC`，保留真实国家码）
 #   ip_libs_stats.json  每次运行的来源统计
 #   asn-prefixes.tsv ASN 库（CIDR→ASN→CC）；新 IP 先查表，未命中再查 Cymru 并写回
 #   prefilter        每次合并写回前用 RK_NODE_LINK（Secret）只测 :443 延迟，失败条目删掉

@@ -11,8 +11,9 @@
     * 1.2.3.4#CMCC-IPv4_1        DustinWin/BestCF（没有端口）
     * JSON                       HostMonit、VPS789
 
-CFPick 只认 `IP:PORT#CC`，所以这里把所有源都归一化成这一种格式，去重，
-再按需只保留 Cloudflare 官方网段内的地址。
+CFPick 的在线源认 `IP:PORT#CC` 和 `[IPv6]:PORT#CC`，这里把所有源归一化成
+这两种格式，去重，再按需只保留 Cloudflare 官方网段内的地址。合并进
+`ip_libs.txt` 的 V6 行统一标 `#V6`；单独的 `ip_libs_v6.txt` 保留真实国家码。
 
 输出：
     ip_libs.txt      合并后的全部候选（IPv4 + IPv6，含非 Cloudflare 的中转 IP）
@@ -125,9 +126,10 @@ SOURCES = [
      "url": "https://vps789.com/openApi/cfIpApi"},
 ]
 
-# IPv6 优选源：单独一类，归一化成 `[v6]:PORT#CC`。
-# 这些库基本没有国家码（标签是运营商或来源名），地区仍走下面的 ASN 表 /
-# Team Cymru origin6 补查，和 v4 共用同一套国家码逻辑。
+# IPv6 优选源：单独一类。
+#   ip_libs_v6.txt 保留真实国家码（ASN 表 / Team Cymru origin6 补查）；
+#   合并进 ip_libs.txt 的 V6 行统一写成 `#V6`，方便 CFPick 国家码筛选
+#   直接勾一个 V6 就选中全部 V6 候选。
 V6_SOURCES = [
     {"name": "CFYes v6", "kind": "text_v6",
      "url": "https://bestcf.pages.dev/cfyes/ipv6.txt"},
@@ -253,6 +255,7 @@ def parse_line_v6(line):
         * ``[2606:4700::db:8717]:443#JP``   方括号 + 端口 + 国家码
     这些库的注释通常是运营商/来源名（``CMCC-IPV6``、``CFYes优选``），
     ``_region_code`` 认不出就留空，交给 ASN 表 / Cymru 补查。
+    （合并进 ip_libs.txt 的那份会统一改写成 ``V6``，见 write_list_mixed。）
     """
     raw = line.strip().lstrip("﻿")
     if not raw or raw.startswith("#"):
@@ -677,10 +680,14 @@ def write_list_v6(path, entries):
 
 
 def write_list_mixed(path, entries, entries_v6):
-    """ip_libs.txt：IPv4 行在前、IPv6 行（方括号）在后，两种格式并存。"""
+    """ip_libs.txt：IPv4 行在前，IPv6 行在后（方括号）。
+
+    V6 行统一标 ``#V6``：CFPick 的国家码筛选里勾 V6 就能选中全部 V6 候选。
+    需要真实国家码时用单独的 ``ip_libs_v6.txt``。
+    """
     lines = ["%s:%d#%s" % (entry[0], entry[1], entry[2] or "XX")
              for entry in entries]
-    lines.extend("[%s]:%d#%s" % (entry[0], entry[1], entry[2] or "XX")
+    lines.extend("[%s]:%d#V6" % (entry[0], entry[1])
                  for entry in entries_v6)
     Path(path).write_text("\n".join(lines) + ("\n" if lines else ""),
                           encoding="utf-8")
