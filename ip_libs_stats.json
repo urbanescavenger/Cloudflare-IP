@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T17:32:57+00:00",
+  "updated": "2026-12-08T18:34:10+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -67,8 +67,8 @@
     {
       "name": "svip-s (陕西移动)",
       "url": "https://ips.gaoji.uk/best_ips.txt",
-      "count": 34,
-      "added": 2,
+      "count": 41,
+      "added": 1,
       "cloudflare_count": 0
     },
     {
@@ -96,8 +96,8 @@
       "name": "UOUIN 三网",
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
-      "added": 39,
-      "cloudflare_count": 39
+      "added": 40,
+      "cloudflare_count": 41
     },
     {
       "name": "CFYes v4",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 31
+      "cloudflare_count": 32
     },
     {
       "name": "IRCF v4",
@@ -158,7 +158,7 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 180,
+      "count": 178,
       "added": 62,
       "cloudflare_count": 146
     },
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 14,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
@@ -222,15 +222,15 @@
       "name": "cf-pool all",
       "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
       "count": 120,
-      "added": 119,
+      "added": 118,
       "cloudflare_count": 111
     },
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1371,
-      "added": 665,
-      "cloudflare_count": 436
+      "count": 1411,
+      "added": 694,
+      "cloudflare_count": 439
     },
     {
       "name": "HostMonit",
@@ -243,12 +243,12 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 12,
+      "added": 10,
       "cloudflare_count": 20
     }
   ],
-  "total": 13136,
-  "cloudflare_total": 1210,
+  "total": 13150,
+  "cloudflare_total": 1221,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -261,7 +261,7 @@
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
       "count": 10,
-      "added": 9,
+      "added": 10,
       "cloudflare_count": 10
     },
     {
@@ -289,53 +289,53 @@
       "name": "CMLiussss CMCC IPv6",
       "url": "https://addressesapi.090227.xyz/cmcc-ipv6",
       "count": 6,
-      "added": 3,
+      "added": 4,
       "cloudflare_count": 6
     }
   ],
-  "v6_total": 73,
+  "v6_total": 75,
   "asn": {
-    "table": 2111,
-    "queries": 5,
-    "learned": 3,
-    "filled": 680,
+    "table": 2126,
+    "queries": 17,
+    "learned": 15,
+    "filled": 709,
     "unknown": 2
   },
-  "v4_total": 13063,
+  "v4_total": 13075,
   "by_port": {
-    "443": 1153,
+    "443": 1162,
     "80": 52,
-    "8443": 2,
+    "8443": 4,
     "2096": 1,
     "2087": 1,
     "2053": 1
   },
   "by_region": {
-    "US": 781,
-    "SG": 157,
-    "DE": 116,
+    "US": 790,
+    "SG": 167,
+    "DE": 115,
     "NL": 98,
-    "HK": 25,
     "JP": 24,
+    "HK": 20,
     "CF": 6,
-    "GB": 3
+    "GB": 1
   },
   "v6_by_port": {
-    "443": 73
+    "443": 75
   },
   "v6_by_region": {
-    "US": 70,
+    "US": 72,
     "XX": 2,
     "SC": 1
   },
   "prefilter": {
-    "candidates": 1093,
-    "tested": 1093,
-    "passed": 1011,
+    "candidates": 1070,
+    "tested": 1070,
+    "passed": 992,
     "skipped": 0,
-    "pass_rate": 0.925,
+    "pass_rate": 0.9271,
     "workers": 12,
     "probes": 2,
-    "elapsed": 61.1
+    "elapsed": 59.7
   }
 }
