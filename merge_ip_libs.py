@@ -15,7 +15,7 @@ CFPick 只认 `IP:PORT#CC`，所以这里把所有源都归一化成这一种格
 再按需只保留 Cloudflare 官方网段内的地址。
 
 输出：
-    ip_libs.txt      合并后的全部候选（含非 Cloudflare 的中转 IP）
+    ip_libs.txt      合并后的全部候选（IPv4 + IPv6，含非 Cloudflare 的中转 IP）
     ip_libs_cf.txt   只保留 Cloudflare 官方 IPv4 网段（给 CFPick 用）
     ip_libs_v6.txt   只保留 Cloudflare 官方 IPv6 网段，格式 `[v6]:PORT#CC`
     ip_libs_stats.json  本次运行统计
@@ -676,6 +676,16 @@ def write_list_v6(path, entries):
                           encoding="utf-8")
 
 
+def write_list_mixed(path, entries, entries_v6):
+    """ip_libs.txt：IPv4 行在前、IPv6 行（方括号）在后，两种格式并存。"""
+    lines = ["%s:%d#%s" % (entry[0], entry[1], entry[2] or "XX")
+             for entry in entries]
+    lines.extend("[%s]:%d#%s" % (entry[0], entry[1], entry[2] or "XX")
+                 for entry in entries_v6)
+    Path(path).write_text("\n".join(lines) + ("\n" if lines else ""),
+                          encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default=".", help="输出目录")
@@ -781,8 +791,10 @@ def main():
           % (asn_stats["table"], asn_stats["queries"], asn_stats["learned"],
              asn_stats["filled"], asn_stats["unknown"]))
     stats["asn"] = asn_stats
-    write_list(out_dir / "ip_libs.txt", entries)
-    stats["total"] = len(entries)
+    # ip_libs.txt 现在是「全部候选」：IPv4 + IPv6 并存（v6 用方括号）。
+    write_list_mixed(out_dir / "ip_libs.txt", entries, entries_v6)
+    stats["v4_total"] = len(entries)
+    stats["total"] = len(entries) + len(entries_v6)
 
     cf_entries = [entry for entry in entries if in_cloudflare(entry)]
     write_list(out_dir / "ip_libs_cf.txt", cf_entries)
@@ -816,8 +828,9 @@ def main():
     (out_dir / "ip_libs_stats.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print("合并完成: %d 条 IPv4 候选（Cloudflare 网段内 %d 条），IPv6 %d 条"
-          % (stats["total"], stats["cloudflare_total"], stats["v6_total"]))
+    print("合并完成: ip_libs.txt %d 条（IPv4 %d + IPv6 %d），CF IPv4 %d 条，CF IPv6 %d 条"
+          % (stats["total"], stats["v4_total"], len(entries_v6),
+             stats["cloudflare_total"], stats["v6_total"]))
     if not entries and not entries_v6:
         print("没有拿到任何候选 IP", file=sys.stderr)
         return 1
