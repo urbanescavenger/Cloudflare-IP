@@ -81,16 +81,19 @@ ip_geo_api: "http://ip-api.com/json/{ip}"   # IP归属地API模板，{ip}会被�
 
 如有建议或问题欢迎反馈！
 
-## 多库合并（ip_libs.txt / ip_libs_cf.txt）
+## 多库合并（ip_libs.txt / ip_libs_cf.txt / ip_libs_v6.txt）
 
 `.github/workflows/merge-ip-libs.yml` 每小时把多个第三方优选 IP 库抓下来，归一化成统一的 `IP:PORT#CC` 格式后提交回本仓库：
 
 - `ip_libs.txt`：全部候选，包含非 Cloudflare 的反代/中转 IP
 - `ip_libs_cf.txt`：只保留 Cloudflare 官方 IPv4 网段内的地址
-- `ip_libs_stats.json`：本次运行的来源统计（每个源抓到多少条、多少条在 CF 网段）
-- `asn-prefixes.tsv`：ASN 库（`CIDR <tab> ASN <tab> CC`）。源里带地区的（CleanIP、WeTest、NiREvil、天诚、JieChaoCC）优先用源地区，其余先查这张表定上游；表里没有的再通过 Team Cymru `origin.asn.cymru.com` 补查，学到的 BGP 前缀写回并随任务提交。
+- `ip_libs_v6.txt`：只保留 Cloudflare 官方 IPv6 网段内的地址，格式 `[v6]:PORT#CC`（方括号避免地址里的冒号和端口分隔符混淆）
+- `ip_libs_stats.json`：本次运行的来源统计（每个源抓到多少条、多少条在 CF 网段；v6 单独记在 `v6_sources` / `v6_total` / `v6_by_region`）
+- `asn-prefixes.tsv`：ASN 库（`CIDR <tab> ASN <tab> CC`）。源里带地区的（CleanIP、WeTest、NiREvil、天诚、JieChaoCC）优先用源地区，其余先查这张表定上游；表里没有的再通过 Team Cymru `origin.asn.cymru.com`（IPv4）/ `origin6.asn.cymru.com`（IPv6）补查，学到的 BGP 前缀写回并随任务提交。
 
 数据源见 `merge_ip_libs.py` 里的 `SOURCES`：CM(zip.cm.edu.kg)、LancelotRar、HandsomeMJZ（含镜像）、joname1/BestCFip、DustinWin/BestCF（移动/联通/电信）、svip-s、IPDB、HostMonit、VPS789，BestCF 导航站系列（WeTest、UOUIN、CFYes、vvHan、IRCF、NiREvil、天诚、Mia、ZhiXuan、JieChaoCC）、CleanIP 聚合 API，以及 gslege/CloudflareIP（All/US/JP/SG/DE/NL）、yuanxiawan/cfipv4db、Senflare（onlyno999 现役仓库）、luckyops/cf-pool、YiMing918/ym-cfip。
+
+IPv6 分类见 `V6_SOURCES`：BestCF 导航站的 CFYes / vvHan / NiREvil IPv6 镜像、joname1/BestCFip `ipv6.txt`、IPDB `BestCF/bestcfv6.txt`、CMLiussss `addressesapi.090227.xyz/cmcc-ipv6`。这些库的注释基本是运营商或来源名，没有国家码，所以 v6 的地区同样走 ASN 表 / Cymru 补查；Cymru 的 v6 数据较稀疏，很多会落到 `XX`，这是 v6 优选本身的现状（v6 普遍按运营商而不是国家分）。
 
 脚本只依赖 Python 标准库，本地也能直接跑：
 

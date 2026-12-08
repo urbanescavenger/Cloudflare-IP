@@ -17,6 +17,7 @@ CFPick 只认 `IP:PORT#CC`，所以这里把所有源都归一化成这一种格
 输出：
     ip_libs.txt      合并后的全部候选（含非 Cloudflare 的中转 IP）
     ip_libs_cf.txt   只保留 Cloudflare 官方 IPv4 网段（给 CFPick 用）
+    ip_libs_v6.txt   只保留 Cloudflare 官方 IPv6 网段，格式 `[v6]:PORT#CC`
     ip_libs_stats.json  本次运行统计
 
 仅使用标准库，Actions 里不需要 pip install。
@@ -124,7 +125,26 @@ SOURCES = [
      "url": "https://vps789.com/openApi/cfIpApi"},
 ]
 
+# IPv6 优选源：单独一类，归一化成 `[v6]:PORT#CC`。
+# 这些库基本没有国家码（标签是运营商或来源名），地区仍走下面的 ASN 表 /
+# Team Cymru origin6 补查，和 v4 共用同一套国家码逻辑。
+V6_SOURCES = [
+    {"name": "CFYes v6", "kind": "text_v6",
+     "url": "https://bestcf.pages.dev/cfyes/ipv6.txt"},
+    {"name": "vvHan v6", "kind": "text_v6",
+     "url": "https://bestcf.pages.dev/vvhan/ipv6.txt"},
+    {"name": "NiREvil v6", "kind": "text_v6",
+     "url": "https://bestcf.pages.dev/nirevil/ipv6.txt"},
+    {"name": "joname1 BestCFip v6", "kind": "text_v6",
+     "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv6.txt"},
+    {"name": "IPDB bestcf v6", "kind": "text_v6",
+     "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/main/BestCF/bestcfv6.txt"},
+    {"name": "CMLiussss CMCC IPv6", "kind": "text_v6",
+     "url": "https://addressesapi.090227.xyz/cmcc-ipv6"},
+]
+
 CF_RANGES_URL = "https://www.cloudflare.com/ips-v4"
+CF_RANGES_V6_URL = "https://www.cloudflare.com/ips-v6"
 
 _V4 = re.compile(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$")
 _REGION = re.compile(r"^([A-Za-z]{2})(?![A-Za-z])")
@@ -219,6 +239,58 @@ def parse_text(text):
     entries = []
     for line in text.splitlines():
         parsed = parse_line(line)
+        if parsed:
+            entries.append(parsed)
+    return entries
+
+
+def parse_line_v6(line):
+    """把一行 IPv6 优选解析成 ``(address, port, region)``。
+
+    支持的写法：
+        * ``2606:4700::db:8717``            裸地址（IPDB）
+        * ``[2606:4700::db:8717]``          方括号
+        * ``[2606:4700::db:8717]:443#JP``   方括号 + 端口 + 国家码
+    这些库的注释通常是运营商/来源名（``CMCC-IPV6``、``CFYes优选``），
+    ``_region_code`` 认不出就留空，交给 ASN 表 / Cymru 补查。
+    """
+    raw = line.strip().lstrip("﻿")
+    if not raw or raw.startswith("#"):
+        return None
+
+    head, _, rest = raw.partition("#")
+    head = head.strip()
+    port = 443
+    if head.startswith("["):
+        end = head.find("]")
+        if end < 0:
+            return None
+        address = head[1:end]
+        tail = head[end + 1:]
+        if tail:
+            if not tail.startswith(":") or not tail[1:].isdigit():
+                return None
+            port = int(tail[1:])
+    else:
+        # 裸 v6 的冒号是地址的一部分，不是端口分隔符；纯 v4 行在这里被
+        # IPv6Address 拒绝（bestcf 的 v6 文件首尾会混入 v4 广告行）。
+        if ":" not in head:
+            return None
+        address = head
+
+    try:
+        address = str(ipaddress.IPv6Address(address))
+    except ValueError:
+        return None
+    if not 1 <= port <= 65535:
+        return None
+    return address, port, _region_code(rest)
+
+
+def parse_text_v6(text):
+    entries = []
+    for line in text.splitlines():
+        parsed = parse_line_v6(line)
         if parsed:
             entries.append(parsed)
     return entries
@@ -401,8 +473,8 @@ def fetch(url, timeout, retries, body=None):
     raise RuntimeError(last_error or "unknown error")
 
 
-def cloudflare_networks(timeout):
-    text = fetch(CF_RANGES_URL, timeout, DEFAULT_RETRIES)
+def cloudflare_networks(url, timeout):
+    text = fetch(url, timeout, DEFAULT_RETRIES)
     networks = []
     for line in text.splitlines():
         line = line.strip()
@@ -457,9 +529,21 @@ def _asn_lookup(rows, ip):
 
 
 def _cymru_lookup(ip, timeout):
-    """Resolve one IP through Team Cymru's origin TXT over DoH."""
-    rev = ".".join(reversed(ip.split(".")))
-    name = rev + ".origin.asn.cymru.com"
+    """Resolve one IP through Team Cymru's origin TXT over DoH.
+
+    IPv4 用 ``origin.asn.cymru.com`` + 反序八位组；IPv6 用
+    ``origin6.asn.cymru.com`` + 反序半字节（每个 hex 位单独一段）。
+    """
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return None
+    if address.version == 4:
+        rev = ".".join(reversed(ip.split(".")))
+        name = rev + ".origin.asn.cymru.com"
+    else:
+        nibbles = address.exploded.replace(":", "")
+        name = ".".join(reversed(nibbles)) + ".origin6.asn.cymru.com"
     query = urllib.parse.urlencode({"name": name, "type": "TXT"})
     request = urllib.request.Request(
         ASN_DOH + "?" + query,
@@ -477,7 +561,7 @@ def _cymru_lookup(ip, timeout):
         except ValueError:
             continue
         cc = parts[2].upper()
-        if network.version == 4 and len(cc) == 2 and cc.isalpha():
+        if network.version == address.version and len(cc) == 2 and cc.isalpha():
             return network, parts[0], cc
     return None
 
@@ -487,9 +571,9 @@ def resolve_regions(entries, table_path, timeout, workers=ASN_WORKERS):
 
     ``entries`` is a list of ``[ip, port, region]``.  A source-provided
     region wins; everything else is looked up in ``asn-prefixes.tsv`` and,
-    when absent, resolved through Team Cymru.  Lookups are batched by /24,
-    and a learned BGP prefix immediately covers the rest of its range, so
-    one query per upstream prefix is usually enough.
+    when absent, resolved through Team Cymru.  Lookups are batched by /24
+    (IPv4) or /48 (IPv6), and a learned BGP prefix immediately covers the
+    rest of its range, so one query per upstream prefix is usually enough.
     """
     table = _load_asn_table(table_path)
     missing = []
@@ -501,11 +585,18 @@ def resolve_regions(entries, table_path, timeout, workers=ASN_WORKERS):
             continue
         missing.append(entry[0])
 
-    samples, seen24 = [], set()
+    samples, seen_batch = [], set()
     for ip in missing:
-        key = ip.rsplit(".", 1)[0]
-        if key not in seen24:
-            seen24.add(key)
+        try:
+            address = ipaddress.ip_address(ip)
+        except ValueError:
+            continue
+        if address.version == 6:
+            key = str(ipaddress.ip_network(str(address) + "/48", strict=False))
+        else:
+            key = ip.rsplit(".", 1)[0]
+        if key not in seen_batch:
+            seen_batch.add(key)
             samples.append(ip)
 
     known = set(table)
@@ -550,7 +641,8 @@ def resolve_regions(entries, table_path, timeout, workers=ASN_WORKERS):
 def _write_asn_table(path, rows):
     unique = {row for row in rows}
     ordered = sorted(unique, key=lambda row: (
-        int(row[0].network_address), row[0].prefixlen, row[1], row[2]))
+        row[0].version, int(row[0].network_address), row[0].prefixlen,
+        row[1], row[2]))
     lines = ["# CIDR\tASN\tCC — Team Cymru origin 补查，随合并任务一起提交"]
     lines.extend("%s\t%s\t%s" % (network, asn, cc)
                  for network, asn, cc in ordered)
@@ -562,10 +654,23 @@ def sort_key(entry):
     return (int(ipaddress.IPv4Address(address)), port, region)
 
 
+def sort_key_v6(entry):
+    address, port, region = entry
+    return (int(ipaddress.IPv6Address(address)), port, region)
+
+
 def write_list(path, entries):
     # 认不出地区的条目写成 #XX：CFPick 的正则要求 # 后至少一个字母数字，
     # 留空会导致整行被丢掉；XX 也不会命中任何地区筛选。
     lines = ["%s:%d#%s" % (entry[0], entry[1], entry[2] or "XX")
+             for entry in entries]
+    Path(path).write_text("\n".join(lines) + ("\n" if lines else ""),
+                          encoding="utf-8")
+
+
+def write_list_v6(path, entries):
+    # IPv6 必须用方括号包住，冒号才不会被当成 `地址:端口` 的分隔符。
+    lines = ["[%s]:%d#%s" % (entry[0], entry[1], entry[2] or "XX")
              for entry in entries]
     Path(path).write_text("\n".join(lines) + ("\n" if lines else ""),
                           encoding="utf-8")
@@ -584,21 +689,33 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     seen = set()
+    seen_v6 = set()
     stats = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "sources": [], "total": 0, "cloudflare_total": 0}
+             "sources": [], "total": 0, "cloudflare_total": 0,
+             "v6_sources": [], "v6_total": 0}
 
-    networks = None
+    networks = v6_networks = None
     if not args.no_cloudflare_only:
         try:
-            networks = cloudflare_networks(args.timeout)
+            networks = cloudflare_networks(CF_RANGES_URL, args.timeout)
         except RuntimeError as exc:
-            print("[!] 无法获取 Cloudflare 网段，保留全部候选: %s" % exc)
+            print("[!] 无法获取 Cloudflare IPv4 网段，保留全部候选: %s" % exc)
+        try:
+            v6_networks = cloudflare_networks(CF_RANGES_V6_URL, args.timeout)
+        except RuntimeError as exc:
+            print("[!] 无法获取 Cloudflare IPv6 网段，保留全部 v6 候选: %s" % exc)
 
     def in_cloudflare(entry):
         if not networks:
             return True
         return any(ipaddress.IPv4Address(entry[0]) in network
                    for network in networks)
+
+    def in_cloudflare_v6(entry):
+        if not v6_networks:
+            return True
+        return any(ipaddress.IPv6Address(entry[0]) in network
+                   for network in v6_networks)
 
     for source in SOURCES:
         name, kind, url = source["name"], source["kind"], source["url"]
@@ -628,12 +745,39 @@ def main():
                                  "count": len(entries), "added": added,
                                  "cloudflare_count": cf_count})
 
-    entries = sorted(seen, key=sort_key)
-    entries = [[entry[0], entry[1], entry[2]] for entry in entries]
-    asn_stats = resolve_regions(entries, out_dir / ASN_TABLE_NAME,
-                                args.timeout)
+    # ── V6 分类 ────────────────────────────────────────────────────────
+    for source in V6_SOURCES:
+        name, url = source["name"], source["url"]
+        try:
+            payload = fetch(url, args.timeout, args.retries, source.get("body"))
+            entries_v6 = parse_text_v6(payload)
+        except (RuntimeError, ValueError, KeyError, TypeError) as exc:
+            print("[-] %-24s 失败: %s" % (name, exc))
+            stats["v6_sources"].append({"name": name, "url": url, "count": 0,
+                                        "error": str(exc)})
+            continue
+        added = 0
+        for entry in entries_v6:
+            if entry not in seen_v6:
+                seen_v6.add(entry)
+                added += 1
+        cf_count = sum(1 for entry in entries_v6 if in_cloudflare_v6(entry))
+        print("[6+] %-24s %4d 条（新增 %d，Cloudflare v6 网段 %d）"
+              % (name, len(entries_v6), added, cf_count))
+        stats["v6_sources"].append({"name": name, "url": url,
+                                    "count": len(entries_v6), "added": added,
+                                    "cloudflare_count": cf_count})
+
+    entries = [[entry[0], entry[1], entry[2]]
+               for entry in sorted(seen, key=sort_key)]
+    entries_v6 = [[entry[0], entry[1], entry[2]]
+                  for entry in sorted(seen_v6, key=sort_key_v6)]
+    # v4/v6 一起补国家码：ASN 表按地址版本匹配，学到的 v6 前缀也会写回。
+    asn_stats = resolve_regions(entries + entries_v6,
+                                out_dir / ASN_TABLE_NAME, args.timeout)
     entries.sort(key=sort_key)
-    print("[ASN] 表 %d 条，查询 %d 个 /24，新增 %d 条，补地区 %d 条，仍未知 %d 条"
+    entries_v6.sort(key=sort_key_v6)
+    print("[ASN] 表 %d 条，查询 %d 个 /24 或 /48，新增 %d 条，补地区 %d 条，仍未知 %d 条"
           % (asn_stats["table"], asn_stats["queries"], asn_stats["learned"],
              asn_stats["filled"], asn_stats["unknown"]))
     stats["asn"] = asn_stats
@@ -652,12 +796,29 @@ def main():
     stats["by_port"] = dict(sorted(by_port.items(), key=lambda kv: -kv[1]))
     stats["by_region"] = dict(sorted(by_region.items(), key=lambda kv: -kv[1]))
 
+    v6_cf_entries = [entry for entry in entries_v6 if in_cloudflare_v6(entry)]
+    if v6_cf_entries:
+        write_list_v6(out_dir / "ip_libs_v6.txt", v6_cf_entries)
+        stats["v6_total"] = len(v6_cf_entries)
+    else:
+        # v6 源少且偶发失败；本轮全空时保留上一份，别把好列表清掉。
+        print("[!] 本轮没有拿到 v6 候选，保留上一份 ip_libs_v6.txt")
+        stats["v6_total"] = 0
+
+    v6_by_port, v6_by_region = {}, {}
+    for _, port, region in v6_cf_entries:
+        v6_by_port[str(port)] = v6_by_port.get(str(port), 0) + 1
+        key = region or "XX"
+        v6_by_region[key] = v6_by_region.get(key, 0) + 1
+    stats["v6_by_port"] = dict(sorted(v6_by_port.items(), key=lambda kv: -kv[1]))
+    stats["v6_by_region"] = dict(sorted(v6_by_region.items(), key=lambda kv: -kv[1]))
+
     (out_dir / "ip_libs_stats.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print("合并完成: %d 条候选，其中 Cloudflare 网段内 %d 条"
-          % (stats["total"], stats["cloudflare_total"]))
-    if not entries:
+    print("合并完成: %d 条 IPv4 候选（Cloudflare 网段内 %d 条），IPv6 %d 条"
+          % (stats["total"], stats["cloudflare_total"], stats["v6_total"]))
+    if not entries and not entries_v6:
         print("没有拿到任何候选 IP", file=sys.stderr)
         return 1
     return 0

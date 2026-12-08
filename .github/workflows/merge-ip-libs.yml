@@ -4,6 +4,7 @@ name: Merge IP Libraries
 # 让 CFPick 之类的客户端只需要指向本仓库的 raw 链接。
 #   ip_libs.txt      全部候选（含非 Cloudflare 的反代/中转 IP）
 #   ip_libs_cf.txt   只保留 Cloudflare 官方 IPv4 网段
+#   ip_libs_v6.txt   只保留 Cloudflare 官方 IPv6 网段（`[v6]:PORT#CC`）
 #   ip_libs_stats.json  每次运行的来源统计
 #   asn-prefixes.tsv ASN 库（CIDR→ASN→CC）；新 IP 先查表，未命中再查 Cymru 并写回
 #   prefilter        每次合并写回前用 RK_NODE_LINK（Secret）只测 :443 延迟，失败条目删掉
@@ -76,8 +77,8 @@ jobs:
               echo "RK_NODE_LINK not set; skip prefilter"
             fi
 
-            if [ -n "$(git status --porcelain ip_libs.txt ip_libs_cf.txt ip_libs_stats.json asn-prefixes.tsv)" ]; then
-              git add ip_libs.txt ip_libs_cf.txt ip_libs_stats.json asn-prefixes.tsv
+            if [ -n "$(git status --porcelain ip_libs.txt ip_libs_cf.txt ip_libs_v6.txt ip_libs_stats.json asn-prefixes.tsv)" ]; then
+              git add ip_libs.txt ip_libs_cf.txt ip_libs_v6.txt ip_libs_stats.json asn-prefixes.tsv
               git commit -m "Auto-merge IP libraries"
               git pull --rebase origin main || true
               git push || { git pull --rebase origin main && git push; }
