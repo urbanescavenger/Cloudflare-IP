@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T18:25:30+00:00",
+  "updated": "2026-12-09T19:26:49+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -97,13 +97,13 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 42
+      "cloudflare_count": 40
     },
     {
       "name": "CFYes v4",
       "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
       "count": 17,
-      "added": 0,
+      "added": 5,
       "cloudflare_count": 17
     },
     {
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 18,
-      "added": 16,
+      "count": 22,
+      "added": 20,
       "cloudflare_count": 0
     },
     {
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 176,
-      "added": 93,
-      "cloudflare_count": 145
+      "count": 182,
+      "added": 56,
+      "cloudflare_count": 146
     },
     {
       "name": "gslege All",
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 14,
+      "added": 15,
       "cloudflare_count": 15
     },
     {
@@ -229,7 +229,7 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1537,
-      "added": 660,
+      "added": 668,
       "cloudflare_count": 550
     },
     {
@@ -247,8 +247,8 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 10687,
-  "cloudflare_total": 1234,
+  "total": 10665,
+  "cloudflare_total": 1205,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -289,51 +289,51 @@
       "name": "CMLiussss CMCC IPv6",
       "url": "https://addressesapi.090227.xyz/cmcc-ipv6",
       "count": 6,
-      "added": 6,
+      "added": 3,
       "cloudflare_count": 6
     }
   ],
-  "v6_total": 76,
+  "v6_total": 73,
   "asn": {
-    "table": 2157,
-    "queries": 16,
-    "learned": 1,
-    "filled": 739,
-    "unknown": 16
+    "table": 2168,
+    "queries": 15,
+    "learned": 11,
+    "filled": 715,
+    "unknown": 4
   },
-  "v4_total": 10611,
+  "v4_total": 10592,
   "by_port": {
-    "443": 1176,
+    "443": 1147,
     "80": 55,
     "2096": 2,
     "8443": 1
   },
   "by_region": {
-    "US": 800,
-    "SG": 173,
+    "US": 779,
+    "SG": 162,
     "DE": 125,
     "NL": 91,
     "JP": 24,
-    "HK": 12,
+    "HK": 15,
     "CF": 7,
     "FR": 1,
     "GB": 1
   },
   "v6_by_port": {
-    "443": 76
+    "443": 73
   },
   "v6_by_region": {
-    "US": 70,
-    "XX": 6
+    "US": 69,
+    "XX": 4
   },
   "prefilter": {
-    "candidates": 1082,
-    "tested": 1082,
-    "passed": 995,
+    "candidates": 1087,
+    "tested": 1087,
+    "passed": 999,
     "skipped": 0,
-    "pass_rate": 0.9196,
+    "pass_rate": 0.919,
     "workers": 12,
     "probes": 2,
-    "elapsed": 59.8
+    "elapsed": 59.7
   }
 }
