@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T09:02:13+00:00",
+  "updated": "2026-12-14T10:03:22+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -110,8 +110,8 @@
       "name": "vvHan v4",
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
-      "added": 30,
-      "cloudflare_count": 31
+      "added": 29,
+      "cloudflare_count": 29
     },
     {
       "name": "IRCF v4",
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 20,
-      "added": 18,
+      "count": 22,
+      "added": 20,
       "cloudflare_count": 0
     },
     {
@@ -158,8 +158,8 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 181,
-      "added": 87,
+      "count": 183,
+      "added": 105,
       "cloudflare_count": 147
     },
     {
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 14,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
@@ -222,32 +222,32 @@
       "name": "cf-pool all",
       "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
       "count": 120,
-      "added": 120,
+      "added": 119,
       "cloudflare_count": 111
     },
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1447,
-      "added": 658,
+      "added": 662,
       "cloudflare_count": 514
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 0,
+      "added": 1,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 9,
+      "added": 10,
       "cloudflare_count": 20
     }
   ],
-  "total": 9577,
+  "total": 9587,
   "cloudflare_total": 1232,
   "v6_sources": [
     {
@@ -296,12 +296,12 @@
   "v6_total": 75,
   "asn": {
     "table": 2383,
-    "queries": 7,
+    "queries": 14,
     "learned": 0,
-    "filled": 725,
-    "unknown": 7
+    "filled": 712,
+    "unknown": 23
   },
-  "v4_total": 9502,
+  "v4_total": 9512,
   "by_port": {
     "443": 1173,
     "80": 51,
@@ -323,17 +323,17 @@
     "443": 75
   },
   "v6_by_region": {
-    "US": 70,
-    "XX": 5
+    "US": 60,
+    "XX": 15
   },
   "prefilter": {
-    "candidates": 1078,
-    "tested": 1078,
-    "passed": 988,
+    "candidates": 1081,
+    "tested": 1081,
+    "passed": 993,
     "skipped": 0,
-    "pass_rate": 0.9165,
+    "pass_rate": 0.9186,
     "workers": 12,
     "probes": 2,
-    "elapsed": 54.8
+    "elapsed": 55.6
   }
 }
