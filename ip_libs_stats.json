@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T07:42:43+00:00",
+  "updated": "2026-12-18T08:44:17+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 30
+      "cloudflare_count": 29
     },
     {
       "name": "IRCF v4",
@@ -158,7 +158,7 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 180,
+      "count": 178,
       "added": 55,
       "cloudflare_count": 153
     },
@@ -228,27 +228,27 @@
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1477,
-      "added": 728,
-      "cloudflare_count": 498
+      "count": 1486,
+      "added": 677,
+      "cloudflare_count": 541
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 2,
+      "added": 1,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 9,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 9356,
-  "cloudflare_total": 1197,
+  "total": 9306,
+  "cloudflare_total": 1195,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -295,25 +295,25 @@
   ],
   "v6_total": 74,
   "asn": {
-    "table": 2546,
+    "table": 2549,
     "queries": 7,
     "learned": 3,
-    "filled": 728,
+    "filled": 729,
     "unknown": 4
   },
-  "v4_total": 9282,
+  "v4_total": 9232,
   "by_port": {
-    "443": 1139,
+    "443": 1137,
     "80": 54,
     "8443": 2,
     "2087": 1,
     "2053": 1
   },
   "by_region": {
-    "US": 937,
-    "SG": 167,
+    "US": 946,
+    "SG": 158,
     "NL": 24,
-    "DE": 23,
+    "DE": 21,
     "JP": 21,
     "HK": 12,
     "CF": 10,
@@ -327,13 +327,13 @@
     "XX": 4
   },
   "prefilter": {
-    "candidates": 1074,
-    "tested": 1074,
-    "passed": 967,
+    "candidates": 1043,
+    "tested": 1043,
+    "passed": 940,
     "skipped": 0,
-    "pass_rate": 0.9004,
+    "pass_rate": 0.9012,
     "workers": 12,
     "probes": 2,
-    "elapsed": 83.3
+    "elapsed": 81.4
   }
 }
