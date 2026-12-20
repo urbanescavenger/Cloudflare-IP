@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T13:43:48+00:00",
+  "updated": "2026-12-20T14:45:22+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -32,9 +32,9 @@
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 109,
-      "added": 109,
-      "cloudflare_count": 108
+      "count": 85,
+      "added": 85,
+      "cloudflare_count": 84
     },
     {
       "name": "DustinWin bestcf",
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 14,
-      "added": 12,
+      "count": 13,
+      "added": 11,
       "cloudflare_count": 0
     },
     {
@@ -152,15 +152,15 @@
       "name": "JieChaoCC",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
       "count": 8,
-      "added": 8,
+      "added": 6,
       "cloudflare_count": 8
     },
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 186,
-      "added": 102,
-      "cloudflare_count": 155
+      "count": 177,
+      "added": 92,
+      "cloudflare_count": 148
     },
     {
       "name": "gslege All",
@@ -228,27 +228,27 @@
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1497,
-      "added": 740,
-      "cloudflare_count": 554
+      "count": 1476,
+      "added": 675,
+      "cloudflare_count": 529
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 0,
+      "added": 1,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 10,
+      "added": 9,
       "cloudflare_count": 20
     }
   ],
-  "total": 9362,
-  "cloudflare_total": 1303,
+  "total": 9255,
+  "cloudflare_total": 1234,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -260,9 +260,9 @@
     {
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
-      "count": 8,
-      "added": 8,
-      "cloudflare_count": 8
+      "count": 10,
+      "added": 9,
+      "cloudflare_count": 10
     },
     {
       "name": "NiREvil v6",
@@ -274,69 +274,65 @@
     {
       "name": "joname1 BestCFip v6",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv6.txt",
-      "count": 39,
-      "added": 39,
-      "cloudflare_count": 39
+      "count": 33,
+      "added": 33,
+      "cloudflare_count": 33
     },
     {
       "name": "IPDB bestcf v6",
       "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/main/BestCF/bestcfv6.txt",
-      "count": 8,
-      "added": 8,
-      "cloudflare_count": 8
+      "count": 10,
+      "added": 10,
+      "cloudflare_count": 10
     },
     {
       "name": "CMLiussss CMCC IPv6",
       "url": "https://addressesapi.090227.xyz/cmcc-ipv6",
-      "count": 6,
-      "added": 2,
-      "cloudflare_count": 6
+      "count": 0,
+      "error": "HTTP Error 404: Not Found"
     }
   ],
-  "v6_total": 67,
+  "v6_total": 62,
   "asn": {
-    "table": 2606,
-    "queries": 4,
-    "learned": 1,
-    "filled": 762,
+    "table": 2611,
+    "queries": 8,
+    "learned": 5,
+    "filled": 735,
     "unknown": 3
   },
-  "v4_total": 9295,
+  "v4_total": 9193,
   "by_port": {
-    "443": 1242,
+    "443": 1173,
     "80": 53,
-    "2083": 2,
-    "2096": 2,
-    "2087": 2,
-    "2053": 1,
-    "8443": 1
+    "8443": 3,
+    "2083": 3,
+    "2087": 2
   },
   "by_region": {
-    "US": 1034,
-    "SG": 182,
+    "US": 977,
+    "SG": 175,
     "DE": 21,
     "JP": 21,
     "NL": 18,
-    "HK": 14,
-    "CF": 10,
-    "GB": 3
+    "HK": 12,
+    "CF": 10
   },
   "v6_by_port": {
-    "443": 67
+    "443": 62
   },
   "v6_by_region": {
-    "US": 62,
+    "US": 57,
     "XX": 3,
     "SC": 2
   },
   "prefilter": {
-    "candidates": 1134,
-    "tested": 1134,
-    "passed": 1046,
+    "candidates": 1042,
+    "tested": 1042,
+    "passed": 953,
     "skipped": 0,
-    "pass_rate": 0.9224,
+    "pass_rate": 0.9146,
     "workers": 12,
     "probes": 2,
-    "elapsed": 81.9
+    "elapsed": 75.4
   }
 }
