@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T02:25:09+00:00",
+  "updated": "2026-12-22T03:26:13+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -97,7 +97,7 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 40
+      "cloudflare_count": 39
     },
     {
       "name": "CFYes v4",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 30
+      "cloudflare_count": 29
     },
     {
       "name": "IRCF v4",
@@ -125,7 +125,7 @@
       "url": "https://bestcf.pages.dev/nirevil/ipv4.txt",
       "count": 37,
       "added": 35,
-      "cloudflare_count": 36
+      "cloudflare_count": 37
     },
     {
       "name": "天诚 全量",
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 21,
-      "added": 19,
+      "count": 22,
+      "added": 20,
       "cloudflare_count": 0
     },
     {
@@ -151,16 +151,16 @@
     {
       "name": "JieChaoCC",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
-      "count": 11,
-      "added": 11,
-      "cloudflare_count": 11
+      "count": 10,
+      "added": 10,
+      "cloudflare_count": 10
     },
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 184,
-      "added": 45,
-      "cloudflare_count": 149
+      "count": 194,
+      "added": 52,
+      "cloudflare_count": 159
     },
     {
       "name": "gslege All",
@@ -223,32 +223,32 @@
       "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
       "count": 120,
       "added": 120,
-      "cloudflare_count": 112
+      "cloudflare_count": 113
     },
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1489,
-      "added": 668,
+      "added": 712,
       "cloudflare_count": 545
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 4,
+      "added": 3,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 11,
+      "added": 12,
       "cloudflare_count": 20
     }
   ],
-  "total": 9228,
-  "cloudflare_total": 1224,
+  "total": 9280,
+  "cloudflare_total": 1270,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -260,9 +260,9 @@
     {
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
-      "count": 9,
-      "added": 9,
-      "cloudflare_count": 9
+      "count": 10,
+      "added": 10,
+      "cloudflare_count": 10
     },
     {
       "name": "NiREvil v6",
@@ -293,49 +293,46 @@
       "cloudflare_count": 6
     }
   ],
-  "v6_total": 69,
+  "v6_total": 70,
   "asn": {
-    "table": 2658,
-    "queries": 5,
-    "learned": 0,
-    "filled": 741,
-    "unknown": 5
+    "table": 2661,
+    "queries": 7,
+    "learned": 3,
+    "filled": 754,
+    "unknown": 4
   },
-  "v4_total": 9159,
+  "v4_total": 9210,
   "by_port": {
-    "443": 1161,
-    "80": 52,
-    "2096": 3,
-    "2087": 2,
-    "2053": 2,
-    "8443": 2,
-    "2083": 2
+    "443": 1208,
+    "80": 53,
+    "2096": 4,
+    "2083": 3,
+    "2053": 2
   },
   "by_region": {
-    "US": 918,
-    "SG": 220,
-    "DE": 21,
+    "US": 974,
+    "SG": 208,
+    "DE": 22,
     "JP": 21,
     "NL": 19,
-    "HK": 15,
+    "HK": 16,
     "CF": 10
   },
   "v6_by_port": {
-    "443": 69
+    "443": 70
   },
   "v6_by_region": {
-    "US": 64,
-    "XX": 4,
-    "SC": 1
+    "US": 67,
+    "XX": 3
   },
   "prefilter": {
-    "candidates": 1065,
-    "tested": 1065,
-    "passed": 974,
+    "candidates": 1146,
+    "tested": 1146,
+    "passed": 1049,
     "skipped": 0,
-    "pass_rate": 0.9146,
+    "pass_rate": 0.9154,
     "workers": 12,
     "probes": 2,
-    "elapsed": 54.4
+    "elapsed": 57.4
   }
 }
