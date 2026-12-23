@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:29:46+00:00",
+  "updated": "2026-12-23T21:58:23+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -89,7 +89,7 @@
       "name": "WeTest v4",
       "url": "https://bestcf.pages.dev/wetest/ipv4.txt",
       "count": 17,
-      "added": 12,
+      "added": 17,
       "cloudflare_count": 17
     },
     {
@@ -103,7 +103,7 @@
       "name": "CFYes v4",
       "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
       "count": 17,
-      "added": 2,
+      "added": 4,
       "cloudflare_count": 17
     },
     {
@@ -159,7 +159,7 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 183,
-      "added": 85,
+      "added": 86,
       "cloudflare_count": 147
     },
     {
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 15,
+      "added": 14,
       "cloudflare_count": 15
     },
     {
@@ -236,19 +236,19 @@
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 3,
+      "added": 4,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 11,
+      "added": 13,
       "cloudflare_count": 20
     }
   ],
-  "total": 9263,
-  "cloudflare_total": 1409,
+  "total": 9273,
+  "cloudflare_total": 1418,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -294,26 +294,26 @@
   ],
   "v6_total": 65,
   "asn": {
-    "table": 2706,
-    "queries": 7,
-    "learned": 3,
-    "filled": 763,
+    "table": 2707,
+    "queries": 5,
+    "learned": 1,
+    "filled": 768,
     "unknown": 4
   },
-  "v4_total": 9198,
+  "v4_total": 9208,
   "by_port": {
-    "443": 1349,
+    "443": 1358,
     "80": 54,
     "2083": 3,
     "2053": 2,
     "2096": 1
   },
   "by_region": {
-    "US": 1119,
-    "SG": 199,
+    "US": 1123,
+    "SG": 205,
     "DE": 21,
     "JP": 21,
-    "HK": 19,
+    "HK": 18,
     "NL": 18,
     "CF": 10,
     "GB": 1,
