@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T00:24:03+00:00",
+  "updated": "2026-12-23T01:24:21+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -97,7 +97,7 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 40
+      "cloudflare_count": 42
     },
     {
       "name": "CFYes v4",
@@ -110,7 +110,7 @@
       "name": "vvHan v4",
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
-      "added": 30,
+      "added": 29,
       "cloudflare_count": 31
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://bestcf.pages.dev/nirevil/ipv4.txt",
       "count": 37,
       "added": 35,
-      "cloudflare_count": 34
+      "cloudflare_count": 35
     },
     {
       "name": "天诚 全量",
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 188,
-      "added": 48,
-      "cloudflare_count": 149
+      "count": 186,
+      "added": 46,
+      "cloudflare_count": 150
     },
     {
       "name": "gslege All",
@@ -173,7 +173,7 @@
       "name": "gslege US",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/US.txt",
       "count": 20,
-      "added": 19,
+      "added": 20,
       "cloudflare_count": 20
     },
     {
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 0,
+      "added": 15,
       "cloudflare_count": 15
     },
     {
@@ -229,26 +229,26 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1537,
-      "added": 715,
+      "added": 754,
       "cloudflare_count": 547
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 1,
+      "added": 2,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 12,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 9200,
-  "cloudflare_total": 1207,
+  "total": 9252,
+  "cloudflare_total": 1259,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -295,15 +295,15 @@
   ],
   "v6_total": 70,
   "asn": {
-    "table": 2680,
-    "queries": 3,
-    "learned": 0,
-    "filled": 734,
+    "table": 2681,
+    "queries": 4,
+    "learned": 1,
+    "filled": 732,
     "unknown": 3
   },
-  "v4_total": 9130,
+  "v4_total": 9182,
   "by_port": {
-    "443": 1145,
+    "443": 1197,
     "80": 57,
     "2096": 2,
     "8443": 1,
@@ -311,20 +311,20 @@
     "2087": 1
   },
   "by_region": {
-    "US": 921,
-    "SG": 207,
+    "US": 958,
+    "SG": 216,
     "JP": 21,
     "DE": 20,
     "NL": 18,
-    "HK": 10,
+    "HK": 16,
     "CF": 10
   },
   "v6_by_port": {
     "443": 70
   },
   "v6_by_region": {
-    "US": 65,
+    "US": 66,
     "XX": 3,
-    "SC": 2
+    "SC": 1
   }
 }
