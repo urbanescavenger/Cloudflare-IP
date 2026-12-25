@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T22:38:04+00:00",
+  "updated": "2026-12-25T23:06:48+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -18,15 +18,14 @@
     {
       "name": "HandsomeMJZ full",
       "url": "https://raw.githubusercontent.com/HandsomeMJZ/cfip/main/full_ips.txt",
-      "count": 511,
-      "added": 391,
-      "cloudflare_count": 0
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "HandsomeMJZ (mirror)",
       "url": "https://cf.junzhen.qzz.io/full_ips.txt",
       "count": 554,
-      "added": 259,
+      "added": 441,
       "cloudflare_count": 0
     },
     {
@@ -53,15 +52,14 @@
     {
       "name": "DustinWin 联通",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/cucc-ip.txt",
-      "count": 19,
-      "added": 17,
-      "cloudflare_count": 19
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "DustinWin 电信",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/ctcc-ip.txt",
       "count": 21,
-      "added": 19,
+      "added": 21,
       "cloudflare_count": 19
     },
     {
@@ -103,7 +101,7 @@
       "name": "CFYes v4",
       "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
       "count": 17,
-      "added": 13,
+      "added": 14,
       "cloudflare_count": 17
     },
     {
@@ -111,7 +109,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 30
+      "cloudflare_count": 31
     },
     {
       "name": "IRCF v4",
@@ -145,7 +143,7 @@
       "name": "ZhiXuan v4",
       "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
       "count": 10,
-      "added": 9,
+      "added": 10,
       "cloudflare_count": 10
     },
     {
@@ -159,8 +157,8 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 181,
-      "added": 65,
-      "cloudflare_count": 146
+      "added": 63,
+      "cloudflare_count": 148
     },
     {
       "name": "gslege All",
@@ -193,9 +191,8 @@
     {
       "name": "gslege DE",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/DE.txt",
-      "count": 20,
-      "added": 20,
-      "cloudflare_count": 20
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "gslege NL",
@@ -222,33 +219,32 @@
       "name": "cf-pool all",
       "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
       "count": 120,
-      "added": 119,
+      "added": 118,
       "cloudflare_count": 117
     },
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1506,
-      "added": 662,
-      "cloudflare_count": 541
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 4,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 9,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 8958,
-  "cloudflare_total": 1228,
+  "total": 8038,
+  "cloudflare_total": 906,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -261,7 +257,7 @@
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
       "count": 10,
-      "added": 10,
+      "added": 9,
       "cloudflare_count": 10
     },
     {
@@ -281,9 +277,8 @@
     {
       "name": "IPDB bestcf v6",
       "url": "https://raw.githubusercontent.com/ymyuuu/IPDB/main/BestCF/bestcfv6.txt",
-      "count": 10,
-      "added": 10,
-      "cloudflare_count": 10
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "CMLiussss CMCC IPv6",
@@ -292,17 +287,17 @@
       "error": "HTTP Error 404: Not Found"
     }
   ],
-  "v6_total": 65,
+  "v6_total": 54,
   "asn": {
-    "table": 2743,
-    "queries": 3,
-    "learned": 0,
-    "filled": 732,
+    "table": 2745,
+    "queries": 5,
+    "learned": 2,
+    "filled": 574,
     "unknown": 3
   },
-  "v4_total": 8893,
+  "v4_total": 7984,
   "by_port": {
-    "443": 1159,
+    "443": 837,
     "80": 58,
     "2053": 5,
     "2096": 2,
@@ -311,19 +306,19 @@
     "2083": 1
   },
   "by_region": {
-    "US": 931,
-    "SG": 211,
-    "DE": 21,
-    "JP": 21,
+    "US": 665,
+    "SG": 182,
+    "JP": 19,
     "NL": 18,
-    "HK": 16,
-    "CF": 10
+    "HK": 11,
+    "CF": 10,
+    "DE": 1
   },
   "v6_by_port": {
-    "443": 65
+    "443": 54
   },
   "v6_by_region": {
-    "US": 52,
+    "US": 41,
     "CR": 10,
     "XX": 3
   }
