@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:37:26+00:00",
+  "updated": "2026-12-25T21:37:45+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -32,9 +32,9 @@
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 97,
-      "added": 97,
-      "cloudflare_count": 96
+      "count": 99,
+      "added": 99,
+      "cloudflare_count": 98
     },
     {
       "name": "DustinWin bestcf",
@@ -54,14 +54,14 @@
       "name": "DustinWin 联通",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/cucc-ip.txt",
       "count": 19,
-      "added": 19,
+      "added": 17,
       "cloudflare_count": 19
     },
     {
       "name": "DustinWin 电信",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/ctcc-ip.txt",
       "count": 21,
-      "added": 21,
+      "added": 19,
       "cloudflare_count": 19
     },
     {
@@ -103,7 +103,7 @@
       "name": "CFYes v4",
       "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
       "count": 17,
-      "added": 10,
+      "added": 5,
       "cloudflare_count": 17
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 30
+      "cloudflare_count": 31
     },
     {
       "name": "IRCF v4",
@@ -152,14 +152,14 @@
       "name": "JieChaoCC",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
       "count": 13,
-      "added": 12,
+      "added": 13,
       "cloudflare_count": 13
     },
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 181,
-      "added": 73,
+      "added": 68,
       "cloudflare_count": 148
     },
     {
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 12,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
@@ -229,26 +229,26 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1508,
-      "added": 713,
+      "added": 858,
       "cloudflare_count": 550
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 0,
+      "added": 2,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 11,
+      "added": 12,
       "cloudflare_count": 20
     }
   ],
-  "total": 9017,
-  "cloudflare_total": 1288,
+  "total": 9150,
+  "cloudflare_total": 1414,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -261,7 +261,7 @@
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
       "count": 10,
-      "added": 10,
+      "added": 9,
       "cloudflare_count": 10
     },
     {
@@ -274,9 +274,9 @@
     {
       "name": "joname1 BestCFip v6",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv6.txt",
-      "count": 26,
-      "added": 26,
-      "cloudflare_count": 26
+      "count": 35,
+      "added": 35,
+      "cloudflare_count": 35
     },
     {
       "name": "IPDB bestcf v6",
@@ -292,17 +292,17 @@
       "error": "HTTP Error 404: Not Found"
     }
   ],
-  "v6_total": 56,
+  "v6_total": 64,
   "asn": {
     "table": 2743,
-    "queries": 8,
-    "learned": 5,
-    "filled": 740,
+    "queries": 3,
+    "learned": 0,
+    "filled": 743,
     "unknown": 3
   },
-  "v4_total": 8961,
+  "v4_total": 9086,
   "by_port": {
-    "443": 1219,
+    "443": 1345,
     "80": 58,
     "2053": 5,
     "2096": 2,
@@ -311,19 +311,19 @@
     "2083": 1
   },
   "by_region": {
-    "US": 985,
-    "SG": 210,
-    "HK": 22,
-    "DE": 22,
+    "US": 1096,
+    "SG": 229,
+    "DE": 24,
     "JP": 21,
     "NL": 18,
+    "HK": 16,
     "CF": 10
   },
   "v6_by_port": {
-    "443": 56
+    "443": 64
   },
   "v6_by_region": {
-    "US": 43,
+    "US": 51,
     "CR": 10,
     "XX": 3
   }
