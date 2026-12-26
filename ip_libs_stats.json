@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T01:08:46+00:00",
+  "updated": "2026-12-26T02:09:13+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 29
+      "cloudflare_count": 31
     },
     {
       "name": "IRCF v4",
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 194,
-      "added": 106,
-      "cloudflare_count": 164
+      "count": 195,
+      "added": 102,
+      "cloudflare_count": 162
     },
     {
       "name": "gslege All",
@@ -186,23 +186,21 @@
     {
       "name": "gslege SG",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/SG.txt",
-      "count": 20,
-      "added": 20,
-      "cloudflare_count": 20
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "gslege DE",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/DE.txt",
-      "count": 20,
-      "added": 20,
-      "cloudflare_count": 20
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "gslege NL",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/NL.txt",
-      "count": 27,
+      "count": 18,
       "added": 18,
-      "cloudflare_count": 27
+      "cloudflare_count": 18
     },
     {
       "name": "yuanxiawan cfipv4db",
@@ -214,9 +212,8 @@
     {
       "name": "Senflare Pro",
       "url": "https://raw.githubusercontent.com/onlyno999/Senflare-Senflare-IP/main/IPlist-Pro.txt",
-      "count": 25,
-      "added": 25,
-      "cloudflare_count": 25
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "cf-pool all",
@@ -228,15 +225,15 @@
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1507,
-      "added": 755,
-      "cloudflare_count": 542
+      "count": 1464,
+      "added": 698,
+      "cloudflare_count": 537
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 0,
+      "added": 1,
       "cloudflare_count": 15
     },
     {
@@ -247,8 +244,8 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 9101,
-  "cloudflare_total": 1311,
+  "total": 8976,
+  "cloudflare_total": 1243,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -296,14 +293,14 @@
   "v6_total": 71,
   "asn": {
     "table": 2750,
-    "queries": 7,
-    "learned": 3,
-    "filled": 785,
+    "queries": 4,
+    "learned": 0,
+    "filled": 763,
     "unknown": 4
   },
-  "v4_total": 9030,
+  "v4_total": 8905,
   "by_port": {
-    "443": 1244,
+    "443": 1176,
     "80": 58,
     "2053": 4,
     "2083": 3,
@@ -311,13 +308,13 @@
     "2096": 1
   },
   "by_region": {
-    "US": 1003,
-    "SG": 218,
-    "DE": 25,
+    "US": 990,
+    "SG": 185,
     "JP": 21,
     "NL": 18,
     "HK": 16,
-    "CF": 10
+    "CF": 10,
+    "DE": 3
   },
   "v6_by_port": {
     "443": 71
