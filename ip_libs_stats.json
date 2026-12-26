@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T02:09:13+00:00",
+  "updated": "2026-12-26T03:09:53+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -46,23 +46,21 @@
     {
       "name": "DustinWin 移动",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/cmcc-ip.txt",
-      "count": 23,
-      "added": 23,
-      "cloudflare_count": 23
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "DustinWin 联通",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/cucc-ip.txt",
       "count": 19,
-      "added": 17,
+      "added": 19,
       "cloudflare_count": 19
     },
     {
       "name": "DustinWin 电信",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/ctcc-ip.txt",
-      "count": 21,
-      "added": 19,
-      "cloudflare_count": 19
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "svip-s (陕西移动)",
@@ -103,7 +101,7 @@
       "name": "CFYes v4",
       "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
       "count": 17,
-      "added": 15,
+      "added": 10,
       "cloudflare_count": 17
     },
     {
@@ -111,7 +109,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 31
+      "cloudflare_count": 30
     },
     {
       "name": "IRCF v4",
@@ -158,9 +156,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 195,
-      "added": 102,
-      "cloudflare_count": 162
+      "count": 199,
+      "added": 131,
+      "cloudflare_count": 165
     },
     {
       "name": "gslege All",
@@ -186,14 +184,16 @@
     {
       "name": "gslege SG",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/SG.txt",
-      "count": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached"
+      "count": 20,
+      "added": 20,
+      "cloudflare_count": 20
     },
     {
       "name": "gslege DE",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/DE.txt",
-      "count": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached"
+      "count": 20,
+      "added": 20,
+      "cloudflare_count": 20
     },
     {
       "name": "gslege NL",
@@ -212,28 +212,28 @@
     {
       "name": "Senflare Pro",
       "url": "https://raw.githubusercontent.com/onlyno999/Senflare-Senflare-IP/main/IPlist-Pro.txt",
-      "count": 0,
-      "error": "HTTP Error 503: Backend.max_conn reached"
+      "count": 25,
+      "added": 25,
+      "cloudflare_count": 25
     },
     {
       "name": "cf-pool all",
       "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
       "count": 120,
-      "added": 119,
+      "added": 118,
       "cloudflare_count": 117
     },
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1464,
-      "added": 698,
-      "cloudflare_count": 537
+      "count": 0,
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 1,
+      "added": 5,
       "cloudflare_count": 15
     },
     {
@@ -244,8 +244,8 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 8976,
-  "cloudflare_total": 1243,
+  "total": 8330,
+  "cloudflare_total": 970,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -295,12 +295,12 @@
     "table": 2750,
     "queries": 4,
     "learned": 0,
-    "filled": 763,
+    "filled": 651,
     "unknown": 4
   },
-  "v4_total": 8905,
+  "v4_total": 8259,
   "by_port": {
-    "443": 1176,
+    "443": 903,
     "80": 58,
     "2053": 4,
     "2083": 3,
@@ -308,13 +308,14 @@
     "2096": 1
   },
   "by_region": {
-    "US": 990,
-    "SG": 185,
-    "JP": 21,
+    "US": 731,
+    "SG": 165,
+    "DE": 21,
+    "JP": 19,
     "NL": 18,
-    "HK": 16,
     "CF": 10,
-    "DE": 3
+    "HK": 5,
+    "ES": 1
   },
   "v6_by_port": {
     "443": 71
