@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T08:54:40+00:00",
+  "updated": "2026-12-28T09:54:56+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 181,
-      "added": 47,
-      "cloudflare_count": 149
+      "count": 176,
+      "added": 36,
+      "cloudflare_count": 145
     },
     {
       "name": "gslege All",
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 14,
+      "added": 13,
       "cloudflare_count": 15
     },
     {
@@ -223,13 +223,13 @@
       "url": "https://raw.githubusercontent.com/luckyops/cf-pool/main/all.txt",
       "count": 120,
       "added": 120,
-      "cloudflare_count": 109
+      "cloudflare_count": 112
     },
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1518,
-      "added": 795,
+      "added": 794,
       "cloudflare_count": 546
     },
     {
@@ -243,12 +243,12 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 12,
+      "added": 11,
       "cloudflare_count": 20
     }
   ],
-  "total": 8654,
-  "cloudflare_total": 1285,
+  "total": 8641,
+  "cloudflare_total": 1277,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -289,41 +289,40 @@
       "name": "CMLiussss CMCC IPv6",
       "url": "https://addressesapi.090227.xyz/cmcc-ipv6",
       "count": 6,
-      "added": 4,
+      "added": 5,
       "cloudflare_count": 6
     }
   ],
-  "v6_total": 75,
+  "v6_total": 76,
   "asn": {
-    "table": 2807,
-    "queries": 7,
-    "learned": 3,
-    "filled": 775,
+    "table": 2808,
+    "queries": 5,
+    "learned": 1,
+    "filled": 764,
     "unknown": 4
   },
-  "v4_total": 8579,
+  "v4_total": 8565,
   "by_port": {
-    "443": 1226,
-    "80": 50,
-    "2087": 4,
+    "443": 1216,
+    "80": 52,
+    "2087": 6,
     "2083": 2,
-    "8443": 2,
-    "2053": 1
+    "2096": 1
   },
   "by_region": {
-    "US": 984,
-    "SG": 204,
+    "US": 969,
+    "SG": 214,
     "JP": 24,
     "DE": 23,
-    "NL": 19,
-    "HK": 16,
-    "CF": 15
+    "NL": 18,
+    "CF": 15,
+    "HK": 14
   },
   "v6_by_port": {
-    "443": 75
+    "443": 76
   },
   "v6_by_region": {
-    "US": 71,
+    "US": 72,
     "XX": 4
   }
 }
