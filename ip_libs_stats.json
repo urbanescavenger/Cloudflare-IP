@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T21:29:17+00:00",
+  "updated": "2026-12-29T22:39:47+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -39,9 +39,9 @@
     {
       "name": "DustinWin bestcf",
       "url": "https://raw.githubusercontent.com/DustinWin/BestCF/bestcf/bestcf-ip.txt",
-      "count": 12,
-      "added": 12,
-      "cloudflare_count": 12
+      "count": 15,
+      "added": 15,
+      "cloudflare_count": 15
     },
     {
       "name": "DustinWin 移动",
@@ -97,7 +97,7 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 41
+      "cloudflare_count": 40
     },
     {
       "name": "CFYes v4",
@@ -110,7 +110,7 @@
       "name": "vvHan v4",
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
-      "added": 29,
+      "added": 30,
       "cloudflare_count": 30
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://bestcf.pages.dev/nirevil/ipv4.txt",
       "count": 37,
       "added": 35,
-      "cloudflare_count": 36
+      "cloudflare_count": 37
     },
     {
       "name": "天诚 全量",
@@ -137,30 +137,30 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 20,
-      "added": 18,
+      "count": 21,
+      "added": 19,
       "cloudflare_count": 0
     },
     {
       "name": "ZhiXuan v4",
       "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
       "count": 10,
-      "added": 10,
+      "added": 9,
       "cloudflare_count": 10
     },
     {
       "name": "JieChaoCC",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
       "count": 9,
-      "added": 9,
+      "added": 8,
       "cloudflare_count": 9
     },
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 177,
-      "added": 75,
-      "cloudflare_count": 144
+      "count": 179,
+      "added": 117,
+      "cloudflare_count": 148
     },
     {
       "name": "gslege All",
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 15,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
@@ -229,7 +229,7 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1465,
-      "added": 680,
+      "added": 786,
       "cloudflare_count": 505
     },
     {
@@ -243,12 +243,12 @@
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 12,
+      "added": 13,
       "cloudflare_count": 20
     }
   ],
-  "total": 8384,
-  "cloudflare_total": 1253,
+  "total": 8519,
+  "cloudflare_total": 1387,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -260,9 +260,9 @@
     {
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
-      "count": 10,
-      "added": 10,
-      "cloudflare_count": 10
+      "count": 9,
+      "added": 8,
+      "cloudflare_count": 9
     },
     {
       "name": "NiREvil v6",
@@ -292,39 +292,39 @@
       "error": "HTTP Error 404: Not Found"
     }
   ],
-  "v6_total": 64,
+  "v6_total": 62,
   "asn": {
     "table": 2848,
-    "queries": 5,
-    "learned": 1,
-    "filled": 772,
-    "unknown": 4
+    "queries": 2,
+    "learned": 0,
+    "filled": 813,
+    "unknown": 2
   },
-  "v4_total": 8320,
+  "v4_total": 8457,
   "by_port": {
-    "443": 1190,
+    "443": 1325,
     "80": 54,
     "2083": 3,
-    "2096": 3,
-    "2053": 2,
-    "2087": 1
+    "2053": 3,
+    "2087": 2
   },
   "by_region": {
-    "US": 958,
-    "SG": 196,
-    "HK": 26,
+    "US": 1044,
+    "SG": 253,
+    "JP": 22,
     "DE": 21,
-    "JP": 21,
     "NL": 18,
-    "CF": 12,
-    "GB": 1
+    "CF": 15,
+    "HK": 12,
+    "GB": 1,
+    "AT": 1
   },
   "v6_by_port": {
-    "443": 64
+    "443": 62
   },
   "v6_by_region": {
     "US": 59,
-    "XX": 4,
+    "XX": 2,
     "SC": 1
   }
 }
