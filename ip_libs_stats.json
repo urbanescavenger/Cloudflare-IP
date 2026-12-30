@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:45:06+00:00",
+  "updated": "2026-12-30T15:45:24+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 15,
-      "added": 13,
+      "count": 14,
+      "added": 12,
       "cloudflare_count": 0
     },
     {
@@ -158,9 +158,9 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 178,
-      "added": 81,
-      "cloudflare_count": 148
+      "count": 177,
+      "added": 83,
+      "cloudflare_count": 149
     },
     {
       "name": "gslege All",
@@ -229,26 +229,26 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1450,
-      "added": 709,
+      "added": 710,
       "cloudflare_count": 521
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 1,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 14,
+      "added": 10,
       "cloudflare_count": 20
     }
   ],
-  "total": 8834,
-  "cloudflare_total": 1236,
+  "total": 8831,
+  "cloudflare_total": 1232,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -295,29 +295,29 @@
   ],
   "v6_total": 73,
   "asn": {
-    "table": 2860,
-    "queries": 3,
-    "learned": 0,
-    "filled": 761,
+    "table": 2862,
+    "queries": 5,
+    "learned": 2,
+    "filled": 758,
     "unknown": 3
   },
-  "v4_total": 8761,
+  "v4_total": 8758,
   "by_port": {
-    "443": 1179,
+    "443": 1175,
     "80": 52,
     "8443": 2,
     "2096": 2,
     "2053": 1
   },
   "by_region": {
-    "US": 1000,
-    "SG": 153,
+    "US": 994,
+    "SG": 151,
     "JP": 22,
     "DE": 20,
     "NL": 18,
+    "HK": 14,
     "CF": 11,
-    "HK": 9,
-    "GB": 2,
+    "GB": 1,
     "AT": 1
   },
   "v6_by_port": {
