@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T00:58:30+00:00",
+  "updated": "2026-12-31T01:58:48+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -97,7 +97,7 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 39
+      "cloudflare_count": 40
     },
     {
       "name": "CFYes v4",
@@ -159,8 +159,8 @@
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 183,
-      "added": 45,
-      "cloudflare_count": 147
+      "added": 44,
+      "cloudflare_count": 148
     },
     {
       "name": "gslege All",
@@ -179,9 +179,9 @@
     {
       "name": "gslege JP",
       "url": "https://raw.githubusercontent.com/gslege/CloudflareIP/main/JP.txt",
-      "count": 37,
+      "count": 19,
       "added": 19,
-      "cloudflare_count": 37
+      "cloudflare_count": 19
     },
     {
       "name": "gslege SG",
@@ -228,27 +228,27 @@
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1511,
-      "added": 759,
-      "cloudflare_count": 544
+      "count": 1475,
+      "added": 675,
+      "cloudflare_count": 550
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 1,
+      "added": 8,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 13,
+      "added": 15,
       "cloudflare_count": 20
     }
   ],
-  "total": 8874,
-  "cloudflare_total": 1294,
+  "total": 8798,
+  "cloudflare_total": 1273,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -296,14 +296,14 @@
   "v6_total": 61,
   "asn": {
     "table": 2866,
-    "queries": 5,
+    "queries": 4,
     "learned": 0,
-    "filled": 746,
-    "unknown": 5
+    "filled": 757,
+    "unknown": 4
   },
-  "v4_total": 8813,
+  "v4_total": 8737,
   "by_port": {
-    "443": 1232,
+    "443": 1211,
     "80": 58,
     "2053": 1,
     "2087": 1,
@@ -311,12 +311,12 @@
     "2083": 1
   },
   "by_region": {
-    "US": 984,
-    "SG": 217,
+    "US": 968,
+    "SG": 211,
+    "DE": 22,
     "JP": 22,
-    "DE": 20,
     "NL": 18,
-    "HK": 16,
+    "HK": 15,
     "CF": 15,
     "AT": 2
   },
