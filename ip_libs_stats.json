@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T12:52:55+00:00",
+  "updated": "2026-12-31T16:15:41+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -32,9 +32,9 @@
     {
       "name": "joname1 BestCFip v4",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt",
-      "count": 99,
-      "added": 99,
-      "cloudflare_count": 98
+      "count": 98,
+      "added": 98,
+      "cloudflare_count": 97
     },
     {
       "name": "DustinWin bestcf",
@@ -97,13 +97,13 @@
       "url": "https://bestcf.pages.dev/uouin/all.txt",
       "count": 42,
       "added": 40,
-      "cloudflare_count": 40
+      "cloudflare_count": 41
     },
     {
       "name": "CFYes v4",
       "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
       "count": 17,
-      "added": 8,
+      "added": 10,
       "cloudflare_count": 17
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 30
+      "cloudflare_count": 31
     },
     {
       "name": "IRCF v4",
@@ -131,8 +131,8 @@
       "name": "天诚 全量",
       "url": "https://bestcf.pages.dev/tiancheng/all.txt",
       "count": 72,
-      "added": 67,
-      "cloudflare_count": 6
+      "added": 60,
+      "cloudflare_count": 3
     },
     {
       "name": "Mia v4",
@@ -160,7 +160,7 @@
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
       "count": 180,
       "added": 83,
-      "cloudflare_count": 151
+      "cloudflare_count": 152
     },
     {
       "name": "gslege All",
@@ -208,7 +208,7 @@
       "name": "yuanxiawan cfipv4db",
       "url": "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/main/cfip.txt",
       "count": 15,
-      "added": 15,
+      "added": 0,
       "cloudflare_count": 15
     },
     {
@@ -228,15 +228,15 @@
     {
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
-      "count": 1473,
-      "added": 861,
-      "cloudflare_count": 548
+      "count": 1462,
+      "added": 713,
+      "cloudflare_count": 547
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 4,
+      "added": 1,
       "cloudflare_count": 15
     },
     {
@@ -247,8 +247,8 @@
       "cloudflare_count": 20
     }
   ],
-  "total": 8969,
-  "cloudflare_total": 1428,
+  "total": 8800,
+  "cloudflare_total": 1304,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -260,9 +260,9 @@
     {
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
-      "count": 9,
-      "added": 8,
-      "cloudflare_count": 9
+      "count": 10,
+      "added": 9,
+      "cloudflare_count": 10
     },
     {
       "name": "NiREvil v6",
@@ -274,9 +274,9 @@
     {
       "name": "joname1 BestCFip v6",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv6.txt",
-      "count": 40,
-      "added": 40,
-      "cloudflare_count": 40
+      "count": 41,
+      "added": 41,
+      "cloudflare_count": 41
     },
     {
       "name": "IPDB bestcf v6",
@@ -289,21 +289,21 @@
       "name": "CMLiussss CMCC IPv6",
       "url": "https://addressesapi.090227.xyz/cmcc-ipv6",
       "count": 6,
-      "added": 3,
+      "added": 4,
       "cloudflare_count": 6
     }
   ],
-  "v6_total": 61,
+  "v6_total": 64,
   "asn": {
-    "table": 2884,
-    "queries": 4,
-    "learned": 1,
-    "filled": 783,
+    "table": 2887,
+    "queries": 6,
+    "learned": 3,
+    "filled": 786,
     "unknown": 3
   },
-  "v4_total": 8908,
+  "v4_total": 8736,
   "by_port": {
-    "443": 1371,
+    "443": 1247,
     "80": 53,
     "2096": 1,
     "2053": 1,
@@ -311,22 +311,21 @@
     "2087": 1
   },
   "by_region": {
-    "US": 1150,
-    "SG": 188,
-    "JP": 25,
+    "US": 1060,
+    "SG": 160,
+    "JP": 22,
     "DE": 20,
     "NL": 18,
-    "HK": 12,
     "CF": 12,
+    "HK": 10,
     "GB": 1,
-    "ES": 1,
     "AT": 1
   },
   "v6_by_port": {
-    "443": 61
+    "443": 64
   },
   "v6_by_region": {
-    "US": 56,
+    "US": 59,
     "XX": 3,
     "SC": 2
   }
