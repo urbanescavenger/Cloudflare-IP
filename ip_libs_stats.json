@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T00:24:33+00:00",
+  "updated": "2026-12-31T00:58:30+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 30
+      "cloudflare_count": 31
     },
     {
       "name": "IRCF v4",
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 21,
-      "added": 19,
+      "count": 20,
+      "added": 18,
       "cloudflare_count": 0
     },
     {
@@ -151,15 +151,15 @@
     {
       "name": "JieChaoCC",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
-      "count": 7,
-      "added": 7,
-      "cloudflare_count": 7
+      "count": 5,
+      "added": 5,
+      "cloudflare_count": 5
     },
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 184,
-      "added": 44,
+      "count": 183,
+      "added": 45,
       "cloudflare_count": 147
     },
     {
@@ -229,26 +229,26 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1511,
-      "added": 754,
+      "added": 759,
       "cloudflare_count": 544
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 2,
+      "added": 1,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 10,
+      "added": 13,
       "cloudflare_count": 20
     }
   ],
-  "total": 8869,
-  "cloudflare_total": 1288,
+  "total": 8874,
+  "cloudflare_total": 1294,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -301,21 +301,22 @@
     "filled": 746,
     "unknown": 5
   },
-  "v4_total": 8808,
+  "v4_total": 8813,
   "by_port": {
-    "443": 1223,
+    "443": 1232,
     "80": 58,
-    "2083": 3,
-    "2087": 2,
-    "2053": 2
+    "2053": 1,
+    "2087": 1,
+    "8443": 1,
+    "2083": 1
   },
   "by_region": {
-    "US": 981,
-    "SG": 215,
+    "US": 984,
+    "SG": 217,
     "JP": 22,
     "DE": 20,
     "NL": 18,
-    "HK": 15,
+    "HK": 16,
     "CF": 15,
     "AT": 2
   },
