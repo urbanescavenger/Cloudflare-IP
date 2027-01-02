@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T08:59:01+00:00",
+  "updated": "2027-01-02T09:59:17+00:00",
   "sources": [
     {
       "name": "CM(zip.cm.edu.kg)",
@@ -111,7 +111,7 @@
       "url": "https://bestcf.pages.dev/vvhan/ipv4.txt",
       "count": 32,
       "added": 30,
-      "cloudflare_count": 32
+      "cloudflare_count": 31
     },
     {
       "name": "IRCF v4",
@@ -137,8 +137,8 @@
     {
       "name": "Mia v4",
       "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
-      "count": 17,
-      "added": 15,
+      "count": 18,
+      "added": 16,
       "cloudflare_count": 0
     },
     {
@@ -158,8 +158,8 @@
     {
       "name": "CleanIP",
       "url": "https://cleanip.io/api/cf-best-ip?format=txt",
-      "count": 180,
-      "added": 81,
+      "count": 181,
+      "added": 82,
       "cloudflare_count": 150
     },
     {
@@ -229,26 +229,26 @@
       "name": "ym-cfip all",
       "url": "https://raw.githubusercontent.com/YiMing918/ym-cfip/main/data/all.txt",
       "count": 1477,
-      "added": 734,
+      "added": 732,
       "cloudflare_count": 561
     },
     {
       "name": "HostMonit",
       "url": "https://api.hostmonit.com/get_optimization_ip",
       "count": 15,
-      "added": 3,
+      "added": 4,
       "cloudflare_count": 15
     },
     {
       "name": "VPS789",
       "url": "https://vps789.com/openApi/cfIpApi",
       "count": 20,
-      "added": 12,
+      "added": 16,
       "cloudflare_count": 20
     }
   ],
-  "total": 8803,
-  "cloudflare_total": 1344,
+  "total": 8812,
+  "cloudflare_total": 1348,
   "v6_sources": [
     {
       "name": "CFYes v6",
@@ -261,7 +261,7 @@
       "name": "vvHan v6",
       "url": "https://bestcf.pages.dev/vvhan/ipv6.txt",
       "count": 10,
-      "added": 9,
+      "added": 10,
       "cloudflare_count": 10
     },
     {
@@ -289,42 +289,42 @@
       "name": "CMLiussss CMCC IPv6",
       "url": "https://addressesapi.090227.xyz/cmcc-ipv6",
       "count": 6,
-      "added": 1,
+      "added": 4,
       "cloudflare_count": 6
     }
   ],
-  "v6_total": 61,
+  "v6_total": 65,
   "asn": {
-    "table": 2950,
-    "queries": 5,
-    "learned": 1,
-    "filled": 794,
+    "table": 2952,
+    "queries": 6,
+    "learned": 2,
+    "filled": 803,
     "unknown": 4
   },
-  "v4_total": 8742,
+  "v4_total": 8747,
   "by_port": {
-    "443": 1280,
-    "80": 54,
+    "443": 1285,
+    "80": 53,
     "8443": 3,
     "2083": 3,
     "2096": 2,
     "2087": 2
   },
   "by_region": {
-    "US": 1087,
+    "US": 1091,
     "SG": 168,
-    "DE": 21,
+    "DE": 22,
     "JP": 21,
     "NL": 18,
     "CF": 15,
-    "HK": 12,
+    "HK": 11,
     "GB": 2
   },
   "v6_by_port": {
-    "443": 61
+    "443": 65
   },
   "v6_by_region": {
-    "US": 57,
+    "US": 61,
     "XX": 4
   }
 }
